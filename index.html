@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Thomas Zockoll | Senior Solutions Engineer, Enterprise AI &amp; Agentic Systems</title>
-  <meta name="description" content="Portfolio of Thomas Zockoll, Senior Solutions Engineer building production multi-agent systems, MCP servers, and evaluation harnesses on governed enterprise data.">
+  <title>Thomas Zockoll | Enterprise AI Architecture, Evals &amp; Technical GTM</title>
+  <meta name="description" content="Portfolio of Thomas Zockoll, Senior Solutions Engineer specializing in enterprise AI architecture, MCP multi-agent systems, evaluation harnesses, and technical GTM.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=IBM+Plex+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&display=swap" rel="stylesheet">
@@ -21,6 +21,7 @@
       --accent: #b45309;
       --accent-hover: #92400e;
       --accent-soft: rgba(180, 83, 9, 0.08);
+      --accent-border: rgba(180, 83, 9, 0.25);
       --radius-sm: 6px;
       --radius-md: 10px;
       --radius-lg: 14px;
@@ -52,12 +53,17 @@
       text-rendering: optimizeLegibility;
     }
 
+    body.modal-open {
+      overflow: hidden;
+    }
+
     a {
       color: inherit;
     }
 
     a:focus-visible,
-    button:focus-visible {
+    button:focus-visible,
+    summary:focus-visible {
       outline: 2px solid var(--accent);
       outline-offset: 2px;
     }
@@ -116,7 +122,7 @@
     .nav-links {
       display: flex;
       align-items: center;
-      gap: 28px;
+      gap: 26px;
     }
 
     .nav-links a {
@@ -129,6 +135,25 @@
 
     .nav-links a:hover {
       color: var(--accent);
+    }
+
+    .nav-links a.nav-resume {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 12px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      color: var(--ink);
+      font-size: 0.85rem;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .nav-links a.nav-resume:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+      background: var(--accent-soft);
     }
 
     .nav-toggle {
@@ -182,12 +207,12 @@
     /* SHARED TYPOGRAPHY & BUTTONS */
     .eyebrow {
       font-family: var(--font-mono);
-      font-size: 0.75rem;
+      font-size: 0.74rem;
       font-weight: 500;
       text-transform: uppercase;
       letter-spacing: 0.1em;
       color: var(--accent);
-      margin-bottom: 12px;
+      margin-bottom: 10px;
     }
 
     .section-heading {
@@ -254,7 +279,7 @@
 
     /* HERO */
     .hero {
-      padding: 72px 0 56px;
+      padding: 68px 0 52px;
     }
 
     .hero-eyebrow {
@@ -268,44 +293,42 @@
 
     .hero h1 {
       font-family: var(--font-serif);
-      font-size: clamp(2.15rem, 5.2vw, 4rem);
+      font-size: clamp(2.15rem, 5vw, 3.85rem);
       font-weight: 500;
       line-height: 1.08;
       letter-spacing: -0.025em;
       color: var(--ink);
-      max-width: 820px;
-      margin-bottom: 22px;
+      max-width: 840px;
+      margin-bottom: 20px;
     }
 
     .hero-bio {
-      font-size: 1.08rem;
+      font-size: 1.06rem;
       line-height: 1.7;
       color: var(--ink-secondary);
       max-width: 680px;
-      margin-bottom: 30px;
+      margin-bottom: 28px;
     }
 
     .hero-actions {
       display: flex;
       flex-wrap: wrap;
       gap: 10px;
-      margin-bottom: 48px;
+      margin-bottom: 44px;
     }
 
     .proof-strip {
       display: grid;
       grid-template-columns: repeat(4, 1fr);
-      border-top: 1px solid var(--border-strong);
-      border-bottom: 1px solid var(--border);
       background: var(--surface);
-      border-left: 1px solid var(--border);
-      border-right: 1px solid var(--border);
+      border: 1px solid var(--border);
+      border-top-color: var(--border-strong);
       border-radius: var(--radius-md);
       overflow: hidden;
     }
 
     .proof-item {
-      padding: 20px 22px;
+      padding: 18px 22px;
       border-right: 1px solid var(--border);
     }
 
@@ -315,81 +338,221 @@
 
     .proof-value {
       font-family: var(--font-serif);
-      font-size: 1.65rem;
+      font-size: 1.6rem;
       font-weight: 500;
       line-height: 1.15;
       color: var(--ink);
-      margin-bottom: 6px;
+      margin-bottom: 4px;
     }
 
     .proof-label {
-      font-size: 0.83rem;
-      line-height: 1.45;
+      font-size: 0.84rem;
+      line-height: 1.4;
       color: var(--ink-secondary);
     }
 
-    /* FEATURED DEMO */
-    .demo-section {
-      padding: 12px 0 72px;
+    /* SPOTLIGHT */
+    .spotlight-section {
+      padding: 8px 0 72px;
     }
 
-    .demo-spotlight {
-      display: grid;
-      grid-template-columns: repeat(12, 1fr);
-      gap: 32px;
-      align-items: center;
+    .spotlight-card {
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: var(--radius-lg);
-      padding: 24px;
       box-shadow: var(--shadow-sm);
+      overflow: hidden;
     }
 
-    .demo-media {
+    .spotlight-top {
+      display: grid;
+      grid-template-columns: repeat(12, 1fr);
+      gap: 30px;
+      align-items: center;
+      padding: 26px;
+    }
+
+    .spotlight-media {
       grid-column: span 7;
     }
 
-    .demo-copy {
+    .spotlight-copy {
       grid-column: span 5;
-      padding-right: 8px;
+      padding-right: 6px;
     }
 
-    .demo-copy h2 {
+    .spotlight-copy h2 {
       font-family: var(--font-serif);
-      font-size: clamp(1.55rem, 2.4vw, 2rem);
+      font-size: clamp(1.6rem, 2.5vw, 2.1rem);
       font-weight: 500;
-      line-height: 1.2;
+      line-height: 1.18;
       letter-spacing: -0.02em;
       color: var(--ink);
-      margin-bottom: 14px;
+      margin-bottom: 12px;
     }
 
-    .demo-copy p {
-      font-size: 0.96rem;
+    .spotlight-copy > p {
+      font-size: 0.94rem;
       color: var(--ink-secondary);
-      line-height: 1.68;
-      margin-bottom: 20px;
+      line-height: 1.64;
+      margin-bottom: 16px;
     }
 
-    .demo-copy .tag-list {
-      margin-bottom: 22px;
+    /* RESULT / OUTCOME CALLOUT STRIP */
+    .result-callout {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-left: 3px solid var(--accent);
+      border-radius: var(--radius-sm);
+      padding: 11px 14px;
+      font-size: 0.87rem;
+      line-height: 1.56;
+      color: var(--ink);
+      margin-bottom: 16px;
     }
 
-    .text-link {
-      display: inline-flex;
+    .result-callout strong {
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--accent);
+      margin-right: 6px;
+    }
+
+    /* EXPANDABLE ARCHITECTURAL DEEP DIVE DRAWER */
+    .arch-drawer {
+      border-top: 1px solid var(--border);
+      background: var(--bg);
+    }
+
+    .arch-drawer summary {
+      list-style: none;
+      display: flex;
       align-items: center;
-      gap: 6px;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 15px 26px;
+      cursor: pointer;
       font-size: 0.9rem;
       font-weight: 600;
-      color: var(--accent);
-      text-decoration: none;
-      transition: color 0.18s ease;
+      color: var(--ink);
+      transition: background-color 0.16s ease, color 0.16s ease;
     }
 
-    .text-link:hover {
-      color: var(--accent-hover);
-      text-decoration: underline;
-      text-underline-offset: 3px;
+    .arch-drawer summary::-webkit-details-marker {
+      display: none;
+    }
+
+    .arch-drawer summary:hover {
+      background: var(--bg-subtle);
+      color: var(--accent);
+    }
+
+    .arch-summary-left {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .arch-pill {
+      font-family: var(--font-mono);
+      font-size: 0.69rem;
+      font-weight: 500;
+      text-transform: uppercase;
+      letter-spacing: 0.07em;
+      color: var(--accent);
+      background: var(--accent-soft);
+      border: 1px solid var(--accent-border);
+      padding: 2px 8px;
+      border-radius: 999px;
+    }
+
+    .arch-chevron {
+      width: 18px;
+      height: 18px;
+      color: var(--ink-muted);
+      flex-shrink: 0;
+      transition: transform 0.2s ease;
+    }
+
+    .arch-drawer[open] .arch-chevron {
+      transform: rotate(180deg);
+      color: var(--accent);
+    }
+
+    .arch-body {
+      padding: 0 26px 26px;
+      border-top: 1px solid var(--border);
+    }
+
+    .arch-diagram-wrap {
+      margin: 20px 0;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 16px;
+      overflow-x: auto;
+    }
+
+    .arch-diagram-wrap svg {
+      display: block;
+      width: 100%;
+      min-width: 640px;
+      height: auto;
+    }
+
+    .arch-columns {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+    }
+
+    .arch-panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 18px 20px;
+    }
+
+    .arch-panel h4 {
+      font-family: var(--font-mono);
+      font-size: 0.73rem;
+      font-weight: 500;
+      text-transform: uppercase;
+      letter-spacing: 0.07em;
+      color: var(--accent);
+      margin-bottom: 10px;
+    }
+
+    .arch-panel ul {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+
+    .arch-panel li {
+      position: relative;
+      padding-left: 14px;
+      font-size: 0.88rem;
+      line-height: 1.56;
+      color: var(--ink-secondary);
+    }
+
+    .arch-panel li::before {
+      content: '';
+      position: absolute;
+      left: 0;
+      top: 9px;
+      width: 5px;
+      height: 1.5px;
+      background: var(--accent);
+    }
+
+    .arch-panel strong {
+      color: var(--ink);
+      font-weight: 600;
     }
 
     /* YOUTUBE CLICK-TO-PLAY FACADE */
@@ -408,7 +571,7 @@
       height: 100%;
       object-fit: cover;
       display: block;
-      transition: transform 0.35s ease, opacity 0.25s ease;
+      transition: transform 0.35s ease;
     }
 
     .yt-facade:hover img {
@@ -435,8 +598,8 @@
     }
 
     .yt-play-circle {
-      width: 58px;
-      height: 58px;
+      width: 56px;
+      height: 56px;
       border-radius: 50%;
       background: rgba(250, 248, 244, 0.95);
       color: var(--ink);
@@ -469,7 +632,7 @@
 
     /* SECTIONS */
     .section {
-      padding: 76px 0;
+      padding: 72px 0;
       border-top: 1px solid var(--border);
     }
 
@@ -495,13 +658,13 @@
 
     .filter-btn {
       font-family: var(--font-sans);
-      font-size: 0.86rem;
+      font-size: 0.85rem;
       font-weight: 500;
       color: var(--ink-secondary);
       background: var(--surface);
       border: 1px solid var(--border-strong);
       border-radius: 999px;
-      padding: 7px 15px;
+      padding: 7px 14px;
       cursor: pointer;
       transition: background-color 0.16s ease, color 0.16s ease, border-color 0.16s ease;
     }
@@ -517,22 +680,43 @@
       border-color: var(--ink);
     }
 
+    .work-group {
+      margin-bottom: 42px;
+    }
+
+    .work-group:last-child {
+      margin-bottom: 0;
+    }
+
+    .work-group.is-hidden {
+      display: none;
+    }
+
+    .subsection-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+      margin-bottom: 16px;
+    }
+
     .subsection-label {
       font-family: var(--font-mono);
-      font-size: 0.72rem;
+      font-size: 0.73rem;
       font-weight: 500;
       text-transform: uppercase;
       letter-spacing: 0.09em;
       color: var(--ink-muted);
-      margin-bottom: 16px;
     }
 
-    .subsection-label.spaced {
-      margin-top: 40px;
+    .subsection-note {
+      font-size: 0.84rem;
+      color: var(--ink-muted);
     }
 
-    /* PROJECT GRIDS */
-    .flagship-grid {
+    /* PROJECT & DEMO GRIDS */
+    .eval-grid {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
       gap: 20px;
@@ -542,6 +726,12 @@
       display: grid;
       grid-template-columns: repeat(3, 1fr);
       gap: 18px;
+    }
+
+    .demo-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 20px;
     }
 
     .project-card {
@@ -561,13 +751,31 @@
       transform: translateY(-2px);
     }
 
+    .project-card.feature-card {
+      padding: 0;
+      overflow: hidden;
+    }
+
+    .project-card.feature-card:hover {
+      transform: none;
+    }
+
+    .feature-card-main {
+      padding: 26px;
+    }
+
+    .feature-card-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 20px;
+      flex-wrap: wrap;
+      margin-bottom: 12px;
+    }
+
     .project-card.compact {
       padding: 22px;
       border-radius: var(--radius-md);
-    }
-
-    .project-card.is-hidden {
-      display: none;
     }
 
     .card-meta {
@@ -575,37 +783,39 @@
       font-size: 0.72rem;
       font-weight: 500;
       color: var(--accent);
-      margin-bottom: 10px;
+      margin-bottom: 8px;
       letter-spacing: 0.02em;
     }
 
     .project-card h3 {
       font-family: var(--font-serif);
-      font-size: 1.32rem;
+      font-size: 1.38rem;
       font-weight: 500;
-      line-height: 1.25;
+      line-height: 1.24;
       letter-spacing: -0.015em;
       color: var(--ink);
       margin-bottom: 10px;
     }
 
     .project-card.compact h3 {
-      font-size: 1.15rem;
+      font-size: 1.14rem;
     }
 
     .project-card p {
       font-size: 0.92rem;
       line-height: 1.62;
       color: var(--ink-secondary);
-      margin-bottom: 18px;
-      flex-grow: 1;
+      margin-bottom: 16px;
     }
 
     .project-card.compact p {
       font-size: 0.88rem;
+      flex-grow: 1;
     }
 
-    .project-card p code {
+    .project-card p code,
+    .result-callout code,
+    .arch-panel code {
       font-family: var(--font-mono);
       font-size: 0.84em;
       background: var(--bg-subtle);
@@ -619,7 +829,7 @@
       display: flex;
       flex-wrap: wrap;
       gap: 6px;
-      margin-bottom: 18px;
+      margin-bottom: 16px;
     }
 
     .tag {
@@ -638,6 +848,7 @@
       gap: 8px;
       padding-top: 15px;
       border-top: 1px solid var(--border);
+      margin-top: auto;
     }
 
     .card-link {
@@ -653,6 +864,7 @@
       border-radius: var(--radius-sm);
       background: var(--bg);
       border: 1px solid var(--border);
+      cursor: pointer;
       transition: border-color 0.16s ease, color 0.16s ease, background-color 0.16s ease;
     }
 
@@ -662,13 +874,19 @@
       background: var(--accent-soft);
     }
 
-    /* VIDEO GRID */
-    .video-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 20px;
+    .card-link.demo-trigger {
+      background: var(--accent-soft);
+      border-color: var(--accent-border);
+      color: var(--accent);
     }
 
+    .card-link.demo-trigger:hover {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: var(--surface);
+    }
+
+    /* STANDALONE DEMO CARDS */
     .video-card {
       background: var(--surface);
       border: 1px solid var(--border);
@@ -704,14 +922,11 @@
 
     .video-body {
       padding: 16px 18px 18px;
-      display: flex;
-      flex-direction: column;
-      flex-grow: 1;
     }
 
     .video-body h3 {
       font-family: var(--font-serif);
-      font-size: 1.06rem;
+      font-size: 1.08rem;
       font-weight: 500;
       line-height: 1.3;
       color: var(--ink);
@@ -719,8 +934,8 @@
     }
 
     .video-body p {
-      font-size: 0.85rem;
-      line-height: 1.55;
+      font-size: 0.86rem;
+      line-height: 1.56;
       color: var(--ink-secondary);
     }
 
@@ -866,7 +1081,7 @@
 
     /* COMMUNITY CARD */
     .community-card {
-      background: var(--bg-subtle);
+      background: var(--surface);
       border: 1px solid var(--border-strong);
       border-radius: var(--radius-lg);
       padding: 28px 30px;
@@ -895,9 +1110,26 @@
       margin-bottom: 0;
     }
 
-    /* CONTACT */
+    .text-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--accent);
+      text-decoration: none;
+      transition: color 0.18s ease;
+    }
+
+    .text-link:hover {
+      color: var(--accent-hover);
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+
+    /* CONTACT & FOOTER */
     .contact-section {
-      padding: 76px 0 80px;
+      padding: 72px 0 78px;
       border-top: 1px solid var(--border);
       text-align: center;
     }
@@ -914,7 +1146,6 @@
       gap: 10px;
     }
 
-    /* FOOTER */
     .site-footer {
       border-top: 1px solid var(--border);
       padding: 28px 0;
@@ -934,6 +1165,7 @@
     .footer-links {
       display: flex;
       gap: 18px;
+      flex-wrap: wrap;
     }
 
     .footer-links a {
@@ -946,13 +1178,99 @@
       color: var(--accent);
     }
 
+    /* ON-PAGE VIDEO MODAL */
+    .video-modal {
+      position: fixed;
+      inset: 0;
+      z-index: 300;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      background: rgba(22, 22, 20, 0.72);
+      backdrop-filter: blur(4px);
+    }
+
+    .video-modal.is-open {
+      display: flex;
+    }
+
+    .video-modal-dialog {
+      width: 100%;
+      max-width: 900px;
+      background: var(--surface);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      box-shadow: 0 24px 64px rgba(0, 0, 0, 0.35);
+    }
+
+    .video-modal-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 14px 20px;
+      border-bottom: 1px solid var(--border);
+      background: var(--bg);
+    }
+
+    .video-modal-title {
+      font-family: var(--font-serif);
+      font-size: 1.15rem;
+      font-weight: 500;
+      color: var(--ink);
+    }
+
+    .video-modal-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .modal-close-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 34px;
+      height: 34px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      color: var(--ink);
+      cursor: pointer;
+      font-size: 1.1rem;
+      line-height: 1;
+    }
+
+    .modal-close-btn:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    .video-modal-frame {
+      position: relative;
+      aspect-ratio: 16 / 9;
+      background: #161614;
+    }
+
+    .video-modal-frame iframe {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      border: 0;
+    }
+
+    /* GRID MIN-WIDTH SAFEGUARDS */
     .proof-item,
-    .demo-media,
-    .demo-copy,
+    .spotlight-media,
+    .spotlight-copy,
     .project-card,
     .video-card,
     .editorial-card,
     .community-item,
+    .arch-panel,
     .career-row > * {
       min-width: 0;
     }
@@ -972,25 +1290,28 @@
         border-bottom: 1px solid var(--border);
       }
 
-      .demo-spotlight {
+      .spotlight-top {
         grid-template-columns: 1fr;
         gap: 22px;
       }
 
-      .demo-media,
-      .demo-copy {
+      .spotlight-media,
+      .spotlight-copy {
         grid-column: auto;
         padding-right: 0;
       }
 
-      .compact-grid,
-      .video-grid {
+      .compact-grid {
         grid-template-columns: repeat(2, 1fr);
       }
 
       .career-row {
         grid-template-columns: 1fr;
         gap: 14px;
+      }
+
+      .arch-columns {
+        grid-template-columns: 1fr;
       }
     }
 
@@ -1004,17 +1325,17 @@
       }
 
       .hero {
-        padding: 48px 0 40px;
+        padding: 46px 0 38px;
       }
 
       .hero-actions {
-        margin-bottom: 34px;
+        margin-bottom: 32px;
       }
 
       .proof-strip,
-      .flagship-grid,
+      .eval-grid,
       .compact-grid,
-      .video-grid,
+      .demo-grid,
       .credentials-grid,
       .community-card {
         grid-template-columns: 1fr;
@@ -1031,15 +1352,24 @@
 
       .section,
       .contact-section {
-        padding: 56px 0;
+        padding: 54px 0;
       }
 
-      .demo-section {
-        padding: 8px 0 56px;
+      .spotlight-section {
+        padding: 8px 0 54px;
       }
 
-      .demo-spotlight {
-        padding: 18px;
+      .spotlight-top,
+      .feature-card-main {
+        padding: 20px;
+      }
+
+      .arch-drawer summary {
+        padding: 14px 20px;
+      }
+
+      .arch-body {
+        padding: 0 20px 20px;
       }
 
       .community-card {
@@ -1056,11 +1386,14 @@
       <a href="#top" class="brand">Thomas Zockoll</a>
 
       <nav class="nav-links" aria-label="Primary navigation">
-        <a href="#demo">Featured Demo</a>
-        <a href="#projects">Projects</a>
-        <a href="#videos">Videos</a>
+        <a href="#spotlight">Spotlight</a>
+        <a href="#projects">Selected Work</a>
         <a href="#experience">Experience</a>
         <a href="#contact">Contact</a>
+        <a href="Thomas_Zockoll_Resume.pdf" target="_blank" rel="noopener noreferrer" class="nav-resume">
+          <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+          Resume (PDF)
+        </a>
       </nav>
 
       <button
@@ -1080,11 +1413,11 @@
     </div>
 
     <nav id="mobileMenu" class="mobile-menu" aria-label="Mobile navigation">
-      <a href="#demo">Featured Demo</a>
-      <a href="#projects">Projects</a>
-      <a href="#videos">Videos</a>
+      <a href="#spotlight">Spotlight</a>
+      <a href="#projects">Selected Work</a>
       <a href="#experience">Experience</a>
       <a href="#contact">Contact</a>
+      <a href="Thomas_Zockoll_Resume.pdf" target="_blank" rel="noopener noreferrer">Download Resume (PDF)</a>
     </nav>
   </header>
 
@@ -1093,13 +1426,17 @@
     <section class="hero">
       <div class="container">
         <p class="hero-eyebrow">Senior Solutions Engineer &middot; Enterprise AI &amp; Agentic Systems &middot; Dallas, TX</p>
-        <h1>Production multi-agent systems built on governed enterprise data.</h1>
+        <h1>Enterprise AI architecture, evaluation harnesses, and technical GTM.</h1>
         <p class="hero-bio">
-          Solutions engineer with 10 years of technical GTM for Fortune 500 customers at Strategy and SAS. I build MCP servers, evaluation harnesses, and internal AI applications on governed data, and led Strategy to Certified status in Anthropic's Claude Partner Network.
+          Senior Solutions Engineer covering Fortune 500 accounts across retail, healthcare, energy, and financial services. I architect governed MCP and multi-agent systems, build deterministic evaluation harnesses, and partner with executive buyers from prototype to production.
         </p>
 
         <div class="hero-actions">
-          <a href="#projects" class="btn btn-primary">Explore Projects</a>
+          <a href="#projects" class="btn btn-primary">Explore Selected Work</a>
+          <a href="Thomas_Zockoll_Resume.pdf" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">
+            <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+            Download Resume (PDF)
+          </a>
           <a href="https://github.com/tzockoll-creator" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">
             <svg class="icon-sm" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/></svg>
             GitHub
@@ -1114,476 +1451,600 @@
           </a>
         </div>
 
-        <div class="proof-strip" aria-label="Career highlights">
+        <div class="proof-strip" aria-label="Career headline metrics">
           <div class="proof-item">
             <div class="proof-value">10 yrs</div>
-            <div class="proof-label">Enterprise technical GTM (Strategy &amp; SAS)</div>
+            <div class="proof-label">Enterprise technical GTM</div>
           </div>
           <div class="proof-item">
             <div class="proof-value">8 / 8 yrs</div>
-            <div class="proof-label">Annual SE quota hit ($6M-$12.3M; top years 235%, 191%, 183%)</div>
+            <div class="proof-label">Consecutive annual SE quota</div>
           </div>
           <div class="proof-item">
             <div class="proof-value">$10M+</div>
-            <div class="proof-label">Pipeline driven by internal AI account-research engine</div>
+            <div class="proof-label">Internal AI research pipeline</div>
           </div>
           <div class="proof-item">
             <div class="proof-value">Certified</div>
-            <div class="proof-label">Led Strategy's Anthropic Claude Partner Network enrollment</div>
+            <div class="proof-label">Anthropic Claude Partner Network lead</div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- FEATURED DEMO -->
-    <section id="demo" class="demo-section" aria-labelledby="featured-demo-heading">
+    <!-- HERO SPOTLIGHT: STRATEGY COMMAND CENTER -->
+    <section id="spotlight" class="spotlight-section" aria-labelledby="spotlight-heading">
       <div class="container">
-        <div class="demo-spotlight">
-          <div class="demo-media">
-            <div class="yt-facade" data-video-id="q0WW82y32GQ" data-title="Retail Voice AI Agent on the Semantic Layer">
-              <img
-                src="https://i.ytimg.com/vi/q0WW82y32GQ/maxresdefault.jpg"
-                alt="Video preview: Retail Voice AI Agent on the Semantic Layer"
-                loading="eager"
-                onerror="this.onerror=null;this.src='https://i.ytimg.com/vi/q0WW82y32GQ/hqdefault.jpg';"
-              >
-              <button type="button" class="yt-play-btn" aria-label="Play Featured Demo: Retail Voice AI Agent on the Semantic Layer">
-                <span class="yt-play-circle" aria-hidden="true">
-                  <svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
-                </span>
-              </button>
+        <div class="spotlight-card">
+          <div class="spotlight-top">
+            <div class="spotlight-media">
+              <div class="yt-facade" data-video-id="1vYMyvSi_p0" data-title="Strategy Command Center: Six-Agent MCP Orchestration">
+                <img
+                  src="https://i.ytimg.com/vi/1vYMyvSi_p0/maxresdefault.jpg"
+                  alt="Video preview: Strategy Command Center multi-agent MCP orchestration"
+                  loading="eager"
+                  onerror="this.onerror=null;this.src='https://i.ytimg.com/vi/1vYMyvSi_p0/hqdefault.jpg';"
+                >
+                <button type="button" class="yt-play-btn" aria-label="Play Spotlight Demo: Strategy Command Center">
+                  <span class="yt-play-circle" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
+                  </span>
+                </button>
+              </div>
+            </div>
+
+            <div class="spotlight-copy">
+              <p class="eyebrow">Flagship Architecture &middot; Keynote Build</p>
+              <h2 id="spotlight-heading">Strategy Command Center</h2>
+              <p>
+                Six-agent MCP executive dashboard (React, Express, Recharts, SQLite) paired with a five-stage Claude Code plugin (Discover, Analyze, Enrich, Synthesize, Deliver) routing governed analytics across seven enterprise apps.
+              </p>
+
+              <div class="result-callout">
+                <strong>Outcome</strong>
+                Featured in Strategy's keynote and served as a core technical credential for Anthropic's Claude Partner Network acceptance.
+              </div>
+
+              <div class="tag-list">
+                <span class="tag">6-Agent MCP</span>
+                <span class="tag">Claude Plugin</span>
+                <span class="tag">React + Express</span>
+                <span class="tag">SQLite (Drizzle)</span>
+              </div>
+
+              <div class="card-links" style="border-top: 0; padding-top: 0;">
+                <a href="https://github.com/tzockoll-creator/Strategy-Command-Center-Claude-Plugin" target="_blank" rel="noopener noreferrer" class="card-link">
+                  <svg class="icon-sm" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/></svg>
+                  Claude Plugin
+                </a>
+                <a href="https://github.com/tzockoll-creator/StrategyCommandCenterPerplexityComputer" target="_blank" rel="noopener noreferrer" class="card-link">
+                  <svg class="icon-sm" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/></svg>
+                  6-Agent App
+                </a>
+                <a href="https://www.youtube.com/watch?v=1vYMyvSi_p0" target="_blank" rel="noopener noreferrer" class="card-link">
+                  <svg class="icon-sm" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
+                  YouTube
+                </a>
+              </div>
             </div>
           </div>
 
-          <div class="demo-copy">
-            <p class="eyebrow">Featured Demo</p>
-            <h2 id="featured-demo-heading">Retail Voice AI Agent on the Semantic Layer</h2>
-            <p>
-              Live ElevenLabs voice agent answering retail inventory, store location, and promotion questions over governed Strategy data through Claude and MCP, without writing SQL.
-            </p>
-            <div class="tag-list">
-              <span class="tag">ElevenLabs</span>
-              <span class="tag">Claude</span>
-              <span class="tag">MCP</span>
-              <span class="tag">Strategy Semantic Layer</span>
+          <details class="arch-drawer" id="arch-scc">
+            <summary>
+              <span class="arch-summary-left">
+                <span class="arch-pill">How It's Built</span>
+                <span>Architecture Diagram, Trade-Offs &amp; What Broke in v1</span>
+              </span>
+              <svg class="arch-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg>
+            </summary>
+
+            <div class="arch-body">
+              <div class="arch-diagram-wrap">
+                <svg viewBox="0 0 880 198" role="img" aria-label="Strategy Command Center architecture diagram showing React UI, Express API with SQLite buffer, Strategy MCP Connector across 6 domain agents, and 5-stage Claude plugin routing to enterprise apps.">
+                  <defs>
+                    <marker id="arrow-scc" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                      <path d="M 0 1 L 10 5 L 0 9 z" fill="#b45309" />
+                    </marker>
+                  </defs>
+                  <rect x="12" y="42" width="142" height="74" rx="8" fill="#faf8f4" stroke="#d3cbbd" stroke-width="1.2" />
+                  <text x="83" y="69" text-anchor="middle" font-family="DM Sans, sans-serif" font-size="12" font-weight="600" fill="#161614">React + Recharts</text>
+                  <text x="83" y="88" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="10" fill="#7a766e">KPI + Drill-Down UI</text>
+
+                  <line x1="154" y1="79" x2="188" y2="79" stroke="#b45309" stroke-width="1.5" marker-end="url(#arrow-scc)" />
+
+                  <rect x="192" y="42" width="154" height="74" rx="8" fill="#faf8f4" stroke="#d3cbbd" stroke-width="1.2" />
+                  <text x="269" y="69" text-anchor="middle" font-family="DM Sans, sans-serif" font-size="12" font-weight="600" fill="#161614">Express + SQLite</text>
+                  <text x="269" y="88" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="10" fill="#7a766e">Drizzle Cache Buffer</text>
+
+                  <line x1="346" y1="79" x2="380" y2="79" stroke="#b45309" stroke-width="1.5" marker-end="url(#arrow-scc)" />
+
+                  <rect x="384" y="20" width="176" height="118" rx="8" fill="#fffaf3" stroke="#b45309" stroke-width="1.4" />
+                  <text x="472" y="44" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="10" font-weight="500" fill="#b45309">STRATEGY MCP CONNECTOR</text>
+                  <text x="472" y="67" text-anchor="middle" font-family="DM Sans, sans-serif" font-size="11.5" fill="#161614">Banking (15+ TX branches)</text>
+                  <text x="472" y="86" text-anchor="middle" font-family="DM Sans, sans-serif" font-size="11.5" fill="#161614">O&amp;G Wells (75 wells, 4 basins)</text>
+                  <text x="472" y="105" text-anchor="middle" font-family="DM Sans, sans-serif" font-size="11.5" fill="#161614">Retail + Customer Health</text>
+                  <text x="472" y="123" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="10" fill="#7a766e">+ MDR &amp; E2MCP Agents</text>
+
+                  <line x1="560" y1="79" x2="594" y2="79" stroke="#b45309" stroke-width="1.5" marker-end="url(#arrow-scc)" />
+
+                  <rect x="598" y="28" width="136" height="102" rx="8" fill="#faf8f4" stroke="#d3cbbd" stroke-width="1.2" />
+                  <text x="666" y="52" text-anchor="middle" font-family="DM Sans, sans-serif" font-size="12" font-weight="600" fill="#161614">Claude Plugin</text>
+                  <text x="666" y="71" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="9.5" fill="#7a766e">9 Skills / 5 Stages:</text>
+                  <text x="666" y="88" text-anchor="middle" font-family="DM Sans, sans-serif" font-size="10.5" fill="#4f4d47">Discover &gt; Analyze</text>
+                  <text x="666" y="104" text-anchor="middle" font-family="DM Sans, sans-serif" font-size="10.5" fill="#4f4d47">Enrich &gt; LOB Synth</text>
+                  <text x="666" y="120" text-anchor="middle" font-family="DM Sans, sans-serif" font-size="10.5" fill="#4f4d47">Deliver</text>
+
+                  <line x1="734" y1="79" x2="762" y2="79" stroke="#b45309" stroke-width="1.5" marker-end="url(#arrow-scc)" />
+
+                  <rect x="766" y="28" width="102" height="102" rx="8" fill="#faf8f4" stroke="#d3cbbd" stroke-width="1.2" />
+                  <text x="817" y="52" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="9.5" font-weight="500" fill="#b45309">7 APPS</text>
+                  <text x="817" y="72" text-anchor="middle" font-family="DM Sans, sans-serif" font-size="11" fill="#161614">Slack</text>
+                  <text x="817" y="89" text-anchor="middle" font-family="DM Sans, sans-serif" font-size="11" fill="#161614">Asana</text>
+                  <text x="817" y="106" text-anchor="middle" font-family="DM Sans, sans-serif" font-size="11" fill="#161614">HubSpot</text>
+                  <text x="817" y="122" text-anchor="middle" font-family="DM Sans, sans-serif" font-size="11" fill="#161614">Gmail + BI</text>
+
+                  <text x="440" y="176" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="10" fill="#7a766e">Single prompt -&gt; Governed semantic-layer KPIs -&gt; Cached drill-down UI + severity-routed enterprise briefings</text>
+                </svg>
+              </div>
+
+              <div class="arch-columns">
+                <div class="arch-panel">
+                  <h4>Key Architectural Trade-Offs</h4>
+                  <ul>
+                    <li><strong>MCP Semantic Layer vs. Raw SQL:</strong> Delegating domain math to six governed Strategy agents prevents metric-definition drift across verticals (Banking NPS vs. O&amp;G OPEX/BOE) at the cost of tighter schema coupling per agent.</li>
+                    <li><strong>Local SQLite (Drizzle) Buffer:</strong> Caching normalized agent payloads inside Express/SQLite keeps executive drill-downs instant without re-triggering six live MCP agent calls on every chart filter.</li>
+                  </ul>
+                </div>
+
+                <div class="arch-panel">
+                  <h4>What Broke in v1 &amp; How It Was Hardened</h4>
+                  <ul>
+                    <li><strong>Brittle Cross-LOB Dispatch:</strong> Combining dashboard scanning and tool routing inside one monolithic prompt caused noisy, misrouted Asana tasks and Slack alerts.</li>
+                    <li><strong>Stage Isolation Fix:</strong> Decomposed the plugin into 9 discrete skills with an explicit <code>synthesize-by-lob</code> step that groups findings by Line of Business and severity before calling downstream delivery tools.</li>
+                  </ul>
+                </div>
+              </div>
             </div>
-            <a href="https://www.youtube.com/watch?v=q0WW82y32GQ" target="_blank" rel="noopener noreferrer" class="text-link">
-              Watch on YouTube
-              <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg>
-            </a>
-          </div>
+          </details>
         </div>
       </div>
     </section>
 
-    <!-- SELECTED WORK & REPOSITORIES -->
+    <!-- UNIFIED SELECTED WORK SHOWCASE -->
     <section id="projects" class="section" aria-labelledby="projects-heading">
       <div class="container">
         <div class="section-header">
           <div>
             <p class="eyebrow">Selected Work</p>
-            <h2 id="projects-heading" class="section-heading">Repositories &amp; Enterprise Builds</h2>
+            <h2 id="projects-heading" class="section-heading">Production Systems, Evals &amp; Builds</h2>
             <p class="section-intro">
-              Evaluation harnesses, model routing pipelines, MCP multi-agent applications, and Claude Skills built for enterprise analytics and sales teams.
+              Separated explicitly between internal production systems, open-source evaluation benchmarks, public Claude/MCP tools, and standalone demos.
             </p>
           </div>
 
-          <div class="filter-bar" role="group" aria-label="Filter projects by category">
+          <div class="filter-bar" role="group" aria-label="Filter selected work">
             <button type="button" class="filter-btn is-active" data-filter="all" aria-pressed="true">All</button>
-            <button type="button" class="filter-btn" data-filter="evals-routing" aria-pressed="false">Evals &amp; Routing</button>
-            <button type="button" class="filter-btn" data-filter="mcp-agents" aria-pressed="false">MCP &amp; Agents</button>
-            <button type="button" class="filter-btn" data-filter="enterprise-gtm" aria-pressed="false">Enterprise &amp; GTM</button>
+            <button type="button" class="filter-btn" data-filter="production" aria-pressed="false">Production Systems</button>
+            <button type="button" class="filter-btn" data-filter="evals" aria-pressed="false">Eval Benchmarks</button>
+            <button type="button" class="filter-btn" data-filter="tools" aria-pressed="false">MCP &amp; GTM Tools</button>
+            <button type="button" class="filter-btn" data-filter="demos" aria-pressed="false">Short Demos</button>
           </div>
         </div>
 
-        <p class="subsection-label" id="flagship-label">Flagship &amp; Recent Builds</p>
-        <div class="flagship-grid" id="flagship-grid">
-          <article class="project-card" data-category="evals-routing">
-            <div class="card-meta">Dec 2026 &middot; Evals &amp; Routing</div>
-            <h3>llm-tco-router</h3>
-            <p>
-              Two-tier LLM routing and cascade fallback engine with a Promptfoo eval harness comparing <code>always_budget</code>, <code>always_frontier</code>, and <code>smart_router</code> across 30 enterprise prompts (classification, strict JSON extraction, and multi-step SaaS financial math) on accuracy, latency, and realized USD cost.
-            </p>
-            <div class="tag-list">
-              <span class="tag">Python</span>
-              <span class="tag">Promptfoo</span>
-              <span class="tag">LLM Routing</span>
-              <span class="tag">TCO Evals</span>
-            </div>
-            <div class="card-links">
-              <a href="https://github.com/tzockoll-creator/llm-tco-router" target="_blank" rel="noopener noreferrer" class="card-link">
-                <svg class="icon-sm" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/></svg>
-                GitHub
-              </a>
-            </div>
-          </article>
+        <!-- 1. PRODUCTION INTERNAL SYSTEM -->
+        <div class="work-group" data-group="production">
+          <div class="subsection-head">
+            <p class="subsection-label">Production Internal System</p>
+            <span class="subsection-note">Deployed internally across North America GTM</span>
+          </div>
 
-          <article class="project-card" data-category="evals-routing">
-            <div class="card-meta">Dec 2026 &middot; Evals &amp; Routing</div>
-            <h3>Text2SQL (NL2SQL Eval Harness)</h3>
-            <p>
-              End-to-end SQLite, Google Gemini, and Promptfoo benchmark establishing a reproducible raw-schema baseline against a synthetic B2B SaaS database with churned accounts, refunded/voided invoices, NULL discounts, and multi-currency rows to test semantic layers objectively.
-            </p>
-            <div class="tag-list">
-              <span class="tag">Python</span>
-              <span class="tag">SQLite</span>
-              <span class="tag">Gemini</span>
-              <span class="tag">Promptfoo</span>
-            </div>
-            <div class="card-links">
-              <a href="https://github.com/tzockoll-creator/Text2SQL" target="_blank" rel="noopener noreferrer" class="card-link">
-                <svg class="icon-sm" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/></svg>
-                GitHub
-              </a>
-            </div>
-          </article>
+          <article class="project-card feature-card">
+            <div class="feature-card-main">
+              <div class="feature-card-head">
+                <div>
+                  <div class="card-meta">Production System &middot; Enterprise GTM Intelligence</div>
+                  <h3>Account-Based Research Engine</h3>
+                </div>
+                <div class="card-links" style="border-top: 0; padding-top: 0; margin-top: 0;">
+                  <a href="https://github.com/tzockoll-creator/AccountBasedResearch" target="_blank" rel="noopener noreferrer" class="card-link">
+                    <svg class="icon-sm" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/></svg>
+                    GitHub
+                  </a>
+                </div>
+              </div>
 
-          <article class="project-card" data-category="mcp-agents">
-            <div class="card-meta">Keynote &middot; 6-Agent MCP</div>
-            <h3>Strategy Command Center</h3>
-            <p>
-              Combines the six-agent MCP executive dashboard (React, Express, Recharts, and SQLite across Banking, O&amp;G, Retail, and Customer Health agents) with the Claude plugin that routes governed analytics into Slack, Asana, HubSpot, and Gmail. Featured in Strategy's keynote and served as a key credential in Anthropic's Claude Partner Network acceptance.
-            </p>
-            <div class="tag-list">
-              <span class="tag">Claude Plugin</span>
-              <span class="tag">6-Agent MCP</span>
-              <span class="tag">React</span>
-              <span class="tag">Express</span>
-            </div>
-            <div class="card-links">
-              <a href="https://github.com/tzockoll-creator/Strategy-Command-Center-Claude-Plugin" target="_blank" rel="noopener noreferrer" class="card-link">
-                <svg class="icon-sm" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/></svg>
-                Claude Plugin
-              </a>
-              <a href="https://github.com/tzockoll-creator/StrategyCommandCenterPerplexityComputer" target="_blank" rel="noopener noreferrer" class="card-link">
-                <svg class="icon-sm" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/></svg>
-                6-Agent App
-              </a>
-              <a href="https://www.youtube.com/watch?v=1vYMyvSi_p0" target="_blank" rel="noopener noreferrer" class="card-link">
-                <svg class="icon-sm" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
-                Demo
-              </a>
-            </div>
-          </article>
+              <p>
+                React 18 and Claude API intelligence platform ingesting 10-Ks, earnings calls, and job postings to score 8 GTM themes across 5 buyer personas, detect 30+ competitive BI installs with confidence ratings, and export executive one-pagers.
+              </p>
 
-          <article class="project-card" data-category="enterprise-gtm">
-            <div class="card-meta">$10M+ Pipeline &middot; Enterprise &amp; GTM</div>
-            <h3>Account-Based Research Engine</h3>
-            <p>
-              React and Claude API account intelligence platform ingesting 10-Ks, earnings calls, and job postings to map accounts to GTM themes, detect competitive BI installs, and generate persona-specific talking points with an <code>evals/</code> harness. Piloted locally, then scaled to Strategy's North America sales org, driving $10M+ in pipeline and closed-won business and retiring $100K+ in annual SaaS spend.
-            </p>
-            <div class="tag-list">
-              <span class="tag">Claude API</span>
-              <span class="tag">React</span>
-              <span class="tag">SEC EDGAR</span>
-              <span class="tag">Evals</span>
-            </div>
-            <div class="card-links">
-              <a href="https://github.com/tzockoll-creator/AccountBasedResearch" target="_blank" rel="noopener noreferrer" class="card-link">
-                <svg class="icon-sm" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/></svg>
-                GitHub
-              </a>
-            </div>
-          </article>
-        </div>
+              <div class="result-callout">
+                <strong>Architecture &amp; Signal</strong>
+                Dual-speed retrieval (Fast ~15s vs. Full 30-90s live web search) with 30-minute response caching, High/Medium/Low install confidence grading, and an <code>evals/</code> regression suite gating prompt revisions before org rollout.
+              </div>
 
-        <p class="subsection-label spaced" id="additional-label">Additional Public Builds</p>
-        <div class="compact-grid" id="compact-grid">
-          <article class="project-card compact" data-category="enterprise-gtm">
-            <div class="card-meta">Enterprise &amp; GTM</div>
-            <h3>Tableau Migration Toolkit</h3>
-            <p>
-              Parses Tableau workbooks, scores migration complexity, translates calculated fields and LOD expressions, and generates Strategy dashboards.
-            </p>
-            <div class="tag-list">
-              <span class="tag">Claude Skill</span>
-              <span class="tag">Python</span>
-              <span class="tag">Tableau</span>
+              <div class="tag-list" style="margin-bottom: 0;">
+                <span class="tag">Claude API</span>
+                <span class="tag">React 18 + Vite</span>
+                <span class="tag">Web Search</span>
+                <span class="tag">30+ BI Detectors</span>
+                <span class="tag">Evals</span>
+              </div>
             </div>
-            <div class="card-links">
-              <a href="https://github.com/tzockoll-creator/Tableau-Strategy-Migration-Skill" target="_blank" rel="noopener noreferrer" class="card-link">
-                <svg class="icon-sm" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/></svg>
-                GitHub
-              </a>
-            </div>
-          </article>
 
-          <article class="project-card compact" data-category="enterprise-gtm">
-            <div class="card-meta">Enterprise &amp; GTM</div>
-            <h3>CRM Updater via Call Transcript</h3>
-            <p>
-              Claude Skill that parses meeting transcripts to create HubSpot contacts, update deal stages, log notes, and create follow-up tasks.
-            </p>
-            <div class="tag-list">
-              <span class="tag">Claude Skill</span>
-              <span class="tag">HubSpot</span>
-              <span class="tag">Automation</span>
-            </div>
-            <div class="card-links">
-              <a href="https://github.com/tzockoll-creator/CRM-Updater-via-call-transcript-Claude-Skill" target="_blank" rel="noopener noreferrer" class="card-link">
-                <svg class="icon-sm" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/></svg>
-                GitHub
-              </a>
-              <a href="https://www.youtube.com/watch?v=hiNf22dPbqo" target="_blank" rel="noopener noreferrer" class="card-link">
-                <svg class="icon-sm" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
-                Demo
-              </a>
-            </div>
-          </article>
+            <details class="arch-drawer" id="arch-abr">
+              <summary>
+                <span class="arch-summary-left">
+                  <span class="arch-pill">How It's Built</span>
+                  <span>Two-Speed Pipeline, Caching Trade-Offs &amp; Eval Hardening</span>
+                </span>
+                <svg class="arch-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg>
+              </summary>
 
-          <article class="project-card compact" data-category="mcp-agents">
-            <div class="card-meta">MCP &amp; Agents</div>
-            <h3>Programmatic Video Generation</h3>
-            <p>
-              Queries the semantic layer via MCP from Claude Code, generates Remotion TypeScript scenes with live numbers, and renders MP4 reporting videos from the terminal.
-            </p>
-            <div class="tag-list">
-              <span class="tag">Claude Code</span>
-              <span class="tag">MCP</span>
-              <span class="tag">Remotion</span>
-            </div>
-            <div class="card-links">
-              <a href="https://github.com/tzockoll-creator/Build-a-video-from-your-semantic-layer" target="_blank" rel="noopener noreferrer" class="card-link">
-                <svg class="icon-sm" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/></svg>
-                GitHub
-              </a>
-              <a href="https://www.youtube.com/watch?v=ZVsdOQIb2kE" target="_blank" rel="noopener noreferrer" class="card-link">
-                <svg class="icon-sm" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
-                Demo
-              </a>
-            </div>
-          </article>
+              <div class="arch-body">
+                <div class="arch-diagram-wrap">
+                  <svg viewBox="0 0 880 185" role="img" aria-label="Account-Based Research Engine architecture diagram showing Company Query, Fast vs Full Search mode router, 30-minute response cache, parallel theme scoring and competitive install detection, eval quality gate, and sales outputs.">
+                    <defs>
+                      <marker id="arrow-abr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                        <path d="M 0 1 L 10 5 L 0 9 z" fill="#b45309" />
+                      </marker>
+                    </defs>
+                    <rect x="12" y="42" width="128" height="72" rx="8" fill="#faf8f4" stroke="#d3cbbd" stroke-width="1.2" />
+                    <text x="76" y="69" text-anchor="middle" font-family="DM Sans, sans-serif" font-size="12" font-weight="600" fill="#161614">Account Query</text>
+                    <text x="76" y="88" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="10" fill="#7a766e">Company + Persona</text>
 
-          <article class="project-card compact" data-category="mcp-agents">
-            <div class="card-meta">MCP &amp; Agents</div>
-            <h3>Strategy Business Analyst Suite</h3>
-            <p>
-              Dashboard review and creation skills that inspect BI dashboards, flag anomalies, pull external context, open Asana tasks, and generate new dashboards from natural language.
-            </p>
-            <div class="tag-list">
-              <span class="tag">Claude Skill</span>
-              <span class="tag">MCP</span>
-              <span class="tag">Asana</span>
-            </div>
-            <div class="card-links">
-              <a href="https://github.com/tzockoll-creator/Strategy-Analyst-Skill" target="_blank" rel="noopener noreferrer" class="card-link">
-                <svg class="icon-sm" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/></svg>
-                Analyst
-              </a>
-              <a href="https://github.com/tzockoll-creator/Strategy-Dashboard-Creator-Power-User-" target="_blank" rel="noopener noreferrer" class="card-link">
-                <svg class="icon-sm" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/></svg>
-                Dashboard Creator
-              </a>
-              <a href="https://www.youtube.com/watch?v=MaI850c9LCA" target="_blank" rel="noopener noreferrer" class="card-link">
-                <svg class="icon-sm" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
-                Demo
-              </a>
-            </div>
-          </article>
+                    <line x1="140" y1="78" x2="174" y2="78" stroke="#b45309" stroke-width="1.5" marker-end="url(#arrow-abr)" />
 
-          <article class="project-card compact" data-category="enterprise-gtm">
-            <div class="card-meta">Enterprise &amp; GTM</div>
-            <h3>Excel Automation &amp; DAX Skill</h3>
-            <p>
-              Claude Skill focused on DAX measures, time intelligence, and Power Pivot modeling for finance and analytics teams.
-            </p>
-            <div class="tag-list">
-              <span class="tag">Claude Skill</span>
-              <span class="tag">DAX</span>
-              <span class="tag">Power Pivot</span>
-            </div>
-            <div class="card-links">
-              <a href="https://github.com/tzockoll-creator/DAX-Expert-Claude-Skill" target="_blank" rel="noopener noreferrer" class="card-link">
-                <svg class="icon-sm" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/></svg>
-                GitHub
-              </a>
-              <a href="https://www.youtube.com/watch?v=rYXKPINqMTE" target="_blank" rel="noopener noreferrer" class="card-link">
-                <svg class="icon-sm" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
-                Demo
-              </a>
-            </div>
-          </article>
+                    <rect x="178" y="24" width="166" height="108" rx="8" fill="#fffaf3" stroke="#b45309" stroke-width="1.4" />
+                    <text x="261" y="47" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="9.5" font-weight="500" fill="#b45309">TWO-SPEED ROUTER</text>
+                    <text x="261" y="70" text-anchor="middle" font-family="DM Sans, sans-serif" font-size="11.5" fill="#161614">Fast Mode (~15s priors)</text>
+                    <text x="261" y="90" text-anchor="middle" font-family="DM Sans, sans-serif" font-size="11.5" fill="#161614">Full Mode (30-90s search)</text>
+                    <text x="261" y="112" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="9.5" fill="#7a766e">30-Min Response Cache</text>
 
-          <article class="project-card compact" data-category="mcp-agents">
-            <div class="card-meta">MCP &amp; Agents</div>
-            <h3>Banking App on Semantic Layer</h3>
-            <p>
-              Conversational banking prototype pairing the Claude API with Strategy's MCP semantic layer to show governed metrics inside a custom interface.
-            </p>
-            <div class="tag-list">
-              <span class="tag">Claude API</span>
-              <span class="tag">MCP</span>
-              <span class="tag">Semantic Layer</span>
-            </div>
-            <div class="card-links">
-              <a href="https://github.com/tzockoll-creator/ClaudeBankingApp" target="_blank" rel="noopener noreferrer" class="card-link">
-                <svg class="icon-sm" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/></svg>
-                GitHub
-              </a>
-              <a href="https://www.youtube.com/watch?v=k2c1WT-xlD4" target="_blank" rel="noopener noreferrer" class="card-link">
-                <svg class="icon-sm" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
-                Demo
-              </a>
-            </div>
+                    <line x1="344" y1="78" x2="378" y2="78" stroke="#b45309" stroke-width="1.5" marker-end="url(#arrow-abr)" />
+
+                    <rect x="382" y="24" width="194" height="108" rx="8" fill="#faf8f4" stroke="#d3cbbd" stroke-width="1.2" />
+                    <text x="479" y="47" text-anchor="middle" font-family="DM Sans, sans-serif" font-size="12" font-weight="600" fill="#161614">Structured Extraction</text>
+                    <text x="479" y="69" text-anchor="middle" font-family="DM Sans, sans-serif" font-size="11" fill="#4f4d47">8 GTM Themes + 5 Personas</text>
+                    <text x="479" y="88" text-anchor="middle" font-family="DM Sans, sans-serif" font-size="11" fill="#4f4d47">30+ Competitive BI Detectors</text>
+                    <text x="479" y="107" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="9.5" fill="#7a766e">High / Med / Low Confidence</text>
+
+                    <line x1="576" y1="78" x2="610" y2="78" stroke="#b45309" stroke-width="1.5" marker-end="url(#arrow-abr)" />
+
+                    <rect x="614" y="42" width="110" height="72" rx="8" fill="#fffaf3" stroke="#b45309" stroke-width="1.4" />
+                    <text x="669" y="69" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="10.5" font-weight="500" fill="#b45309">evals/</text>
+                    <text x="669" y="88" text-anchor="middle" font-family="DM Sans, sans-serif" font-size="10.5" fill="#4f4d47">Regression Gate</text>
+
+                    <line x1="724" y1="78" x2="754" y2="78" stroke="#b45309" stroke-width="1.5" marker-end="url(#arrow-abr)" />
+
+                    <rect x="758" y="28" width="110" height="100" rx="8" fill="#faf8f4" stroke="#d3cbbd" stroke-width="1.2" />
+                    <text x="813" y="52" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="9.5" font-weight="500" fill="#b45309">DELIVERABLES</text>
+                    <text x="813" y="72" text-anchor="middle" font-family="DM Sans, sans-serif" font-size="11" fill="#161614">Talking Points</text>
+                    <text x="813" y="90" text-anchor="middle" font-family="DM Sans, sans-serif" font-size="11" fill="#161614">3 Email Drafts</text>
+                    <text x="813" y="108" text-anchor="middle" font-family="DM Sans, sans-serif" font-size="11" fill="#161614">PDF One-Pager</text>
+
+                    <text x="440" y="164" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="10" fill="#7a766e">Evidence-backed competitive signals + localStorage history to eliminate repeat lookup latency</text>
+                  </svg>
+                </div>
+
+                <div class="arch-columns">
+                  <div class="arch-panel">
+                    <h4>Key Architectural Trade-Offs</h4>
+                    <ul>
+                      <li><strong>Fast (~15s) vs. Full (30-90s) Modes:</strong> Separating model-prior synthesis from live web/filing search let reps prep quickly before calls while reserving multi-source citations for strategic target accounts.</li>
+                      <li><strong>30-Minute Response Cache:</strong> Caching structured JSON outputs alongside persistent local history prevented redundant Claude API token spend across repeat account lookups.</li>
+                    </ul>
+                  </div>
+
+                  <div class="arch-panel">
+                    <h4>What Broke in v1 &amp; How It Was Hardened</h4>
+                    <ul>
+                      <li><strong>Competitive Install False Positives:</strong> Early prompts flagged competitor BI tools from vague job-posting mentions without direct citations, eroding rep trust.</li>
+                      <li><strong>Confidence Grading + Eval Gate:</strong> Enforced High/Medium/Low confidence tiers backed by explicit source evidence and validated prompt iterations against <code>evals/</code> before scaling to North America sales.</li>
+                    </ul>
+                  </div>
+                </div>
+              </div>
+            </details>
           </article>
         </div>
-      </div>
-    </section>
 
-    <!-- VIDEO WALKTHROUGHS -->
-    <section id="videos" class="section section-subtle" aria-labelledby="videos-heading">
-      <div class="container">
-        <div class="section-header">
-          <div>
-            <p class="eyebrow">Video Walkthroughs</p>
-            <h2 id="videos-heading" class="section-heading">Short Product &amp; Architecture Demos</h2>
-            <p class="section-intro">
-              Recorded walkthroughs covering multi-agent workflows, MCP semantic-layer apps, CRM automation, and programmatic reporting.
-            </p>
+        <!-- 2. OPEN-SOURCE EVAL BENCHMARKS -->
+        <div class="work-group" data-group="evals">
+          <div class="subsection-head">
+            <p class="subsection-label">Open-Source Eval Benchmarks</p>
+            <span class="subsection-note">Reproducible Promptfoo harnesses with deterministic Python grading</span>
+          </div>
+
+          <div class="eval-grid">
+            <article class="project-card">
+              <div class="card-meta">Dec 2026 &middot; Promptfoo TCO Harness</div>
+              <h3>llm-tco-router</h3>
+              <p>
+                Compares <code>always_budget</code>, <code>always_frontier</code>, and <code>smart_router</code> ($0 &lt;1ms heuristics, flash-lite classifier, and strict Pydantic v2 cascade fallback) on accuracy, end-to-end latency, and realized USD cost.
+              </p>
+
+              <div class="result-callout">
+                <strong>Economics &amp; Guardrails</strong>
+                Targets an 8x output / 13.3x input unit-cost spread ($0.30/$2.50 budget vs. $4.00/$20.00 frontier per 1M tokens) across 30 deterministic prompts (<code>exact_label</code>, strict <code>json_schema</code> rejecting <code>"N/A"</code>/<code>"none"</code> sentinels on nullable fields, and +/-0.01 SaaS financial math &amp; contract precedence), summing thinking tokens and escalations into realized TCO.
+              </div>
+
+              <div class="tag-list">
+                <span class="tag">Python</span>
+                <span class="tag">Promptfoo</span>
+                <span class="tag">Pydantic v2</span>
+                <span class="tag">Cascade Routing</span>
+              </div>
+
+              <div class="card-links">
+                <a href="https://github.com/tzockoll-creator/llm-tco-router" target="_blank" rel="noopener noreferrer" class="card-link">
+                  <svg class="icon-sm" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/></svg>
+                  GitHub
+                </a>
+              </div>
+            </article>
+
+            <article class="project-card">
+              <div class="card-meta">Dec 2026 &middot; NL2SQL Baseline Harness</div>
+              <h3>Text2SQL (NL2SQL Eval Harness)</h3>
+              <p>
+                Reproducible SQLite, Google Gemini, and Promptfoo raw-DDL baseline engineered to test raw schema prompting against governed semantic layers without hand-picked examples.
+              </p>
+
+              <div class="result-callout">
+                <strong>Baseline Stress Tests</strong>
+                Deterministic 1,680-row SaaS database across 4 tables baking in 162 <code>NULL</code>-discount invoices, 101 non-USD multi-currency rows (USD/EUR/GBP), 48 refunded/voided invoices, and 8 churned accounts; grades model SQL in SQLite read-only mode (<code>mode=ro</code>) with +/-0.01 tolerance.
+              </div>
+
+              <div class="tag-list">
+                <span class="tag">Python</span>
+                <span class="tag">SQLite (mode=ro)</span>
+                <span class="tag">Gemini</span>
+                <span class="tag">Promptfoo</span>
+              </div>
+
+              <div class="card-links">
+                <a href="https://github.com/tzockoll-creator/Text2SQL" target="_blank" rel="noopener noreferrer" class="card-link">
+                  <svg class="icon-sm" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/></svg>
+                  GitHub
+                </a>
+              </div>
+            </article>
           </div>
         </div>
 
-        <div class="video-grid">
-          <article class="video-card">
-            <div class="yt-facade" data-video-id="VE07eJbD89w" data-title="Digital Employee: Strategy Mosaic and Perplexity Computer">
-              <img src="https://i.ytimg.com/vi/VE07eJbD89w/hqdefault.jpg" alt="Thumbnail: Digital Employee with Strategy Mosaic and Perplexity Computer" loading="lazy">
-              <button type="button" class="yt-play-btn" aria-label="Play video: Digital Employee with Strategy Mosaic and Perplexity Computer">
-                <span class="yt-play-circle" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></span>
-              </button>
-            </div>
-            <div class="video-body">
-              <h3>Digital Employee: Strategy Mosaic &amp; Perplexity Computer</h3>
-              <p>Autonomous agent pairing Strategy's semantic layer with Perplexity Computer for research, analysis, and follow-up actions.</p>
-            </div>
-          </article>
+        <!-- 3. ADDITIONAL PUBLIC BUILDS (CONSOLIDATED REPO + INLINE MODAL DEMO) -->
+        <div class="work-group" data-group="tools">
+          <div class="subsection-head">
+            <p class="subsection-label">MCP &amp; GTM Tools</p>
+            <span class="subsection-note">Public Claude Skills, MCP builds, and voice prototypes with inline demo playback</span>
+          </div>
 
-          <article class="video-card">
-            <div class="yt-facade" data-video-id="hiNf22dPbqo" data-title="CRM Updates from Call Transcripts">
-              <img src="https://i.ytimg.com/vi/hiNf22dPbqo/hqdefault.jpg" alt="Thumbnail: CRM Updates from Call Transcripts" loading="lazy">
-              <button type="button" class="yt-play-btn" aria-label="Play video: CRM Updates from Call Transcripts">
-                <span class="yt-play-circle" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></span>
-              </button>
-            </div>
-            <div class="video-body">
-              <h3>CRM Updates from Call Transcripts</h3>
-              <p>Parses raw meeting transcripts with Claude to update HubSpot contacts, deal stages, notes, and follow-up tasks.</p>
-            </div>
-          </article>
+          <div class="compact-grid">
+            <article class="project-card compact">
+              <div class="card-meta">Voice AI &middot; Semantic Layer</div>
+              <h3>Retail Voice AI Agent</h3>
+              <p>
+                Live ElevenLabs voice agent answering retail inventory, store location, and promotion questions over governed Strategy data via Claude and MCP, without writing SQL.
+              </p>
+              <div class="tag-list">
+                <span class="tag">ElevenLabs</span>
+                <span class="tag">Claude</span>
+                <span class="tag">MCP</span>
+              </div>
+              <div class="card-links">
+                <button type="button" class="card-link demo-trigger" data-modal-video="q0WW82y32GQ" data-modal-title="Retail Voice AI Agent on the Semantic Layer">
+                  <svg class="icon-sm" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
+                  Watch Demo
+                </button>
+                <a href="https://www.youtube.com/watch?v=q0WW82y32GQ" target="_blank" rel="noopener noreferrer" class="card-link">YouTube</a>
+              </div>
+            </article>
 
-          <article class="video-card">
-            <div class="yt-facade" data-video-id="ZVsdOQIb2kE" data-title="Programmatic Video Generation from Semantic Layer">
-              <img src="https://i.ytimg.com/vi/ZVsdOQIb2kE/hqdefault.jpg" alt="Thumbnail: Programmatic Video Generation from the Semantic Layer" loading="lazy">
-              <button type="button" class="yt-play-btn" aria-label="Play video: Programmatic Video Generation from the Semantic Layer">
-                <span class="yt-play-circle" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></span>
-              </button>
-            </div>
-            <div class="video-body">
-              <h3>Programmatic Video Generation: Semantic Layer to MP4</h3>
-              <p>Claude Code queries governed metrics through MCP and renders Remotion MP4 reporting videos from the terminal.</p>
-            </div>
-          </article>
+            <article class="project-card compact">
+              <div class="card-meta">Enterprise Migration</div>
+              <h3>Tableau Migration Toolkit</h3>
+              <p>
+                Parses Tableau workbooks, scores migration complexity, translates calculated fields and LOD expressions, and generates Strategy dashboards.
+              </p>
+              <div class="tag-list">
+                <span class="tag">Claude Skill</span>
+                <span class="tag">Python</span>
+                <span class="tag">Tableau</span>
+              </div>
+              <div class="card-links">
+                <a href="https://github.com/tzockoll-creator/Tableau-Strategy-Migration-Skill" target="_blank" rel="noopener noreferrer" class="card-link">
+                  <svg class="icon-sm" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/></svg>
+                  GitHub
+                </a>
+              </div>
+            </article>
 
-          <article class="video-card">
-            <div class="yt-facade" data-video-id="TMovlcrJyQY" data-title="Text-to-App on the Semantic Layer">
-              <img src="https://i.ytimg.com/vi/TMovlcrJyQY/hqdefault.jpg" alt="Thumbnail: Text-to-App on the Semantic Layer" loading="lazy">
-              <button type="button" class="yt-play-btn" aria-label="Play video: Text-to-App on the Semantic Layer">
-                <span class="yt-play-circle" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></span>
-              </button>
-            </div>
-            <div class="video-body">
-              <h3>Text-to-App: The Semantic Layer Advantage</h3>
-              <p>Connects Claude Code directly to Strategy Mosaic so generated applications stay grounded in governed business logic.</p>
-            </div>
-          </article>
+            <article class="project-card compact">
+              <div class="card-meta">GTM Automation</div>
+              <h3>CRM Updater via Call Transcript</h3>
+              <p>
+                Claude Skill that parses meeting transcripts to create HubSpot contacts, update deal stages, log notes, and create follow-up tasks.
+              </p>
+              <div class="tag-list">
+                <span class="tag">Claude Skill</span>
+                <span class="tag">HubSpot</span>
+                <span class="tag">Automation</span>
+              </div>
+              <div class="card-links">
+                <a href="https://github.com/tzockoll-creator/CRM-Updater-via-call-transcript-Claude-Skill" target="_blank" rel="noopener noreferrer" class="card-link">
+                  <svg class="icon-sm" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/></svg>
+                  GitHub
+                </a>
+                <button type="button" class="card-link demo-trigger" data-modal-video="hiNf22dPbqo" data-modal-title="CRM Updates from Call Transcripts">
+                  <svg class="icon-sm" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
+                  Watch Demo
+                </button>
+              </div>
+            </article>
 
-          <article class="video-card">
-            <div class="yt-facade" data-video-id="mIfkyCskxBw" data-title="Automated QBR Decks with Strategy Semantic Layer and Claude">
-              <img src="https://i.ytimg.com/vi/mIfkyCskxBw/hqdefault.jpg" alt="Thumbnail: Automated QBR Decks with Strategy Semantic Layer and Claude" loading="lazy">
-              <button type="button" class="yt-play-btn" aria-label="Play video: Automated QBR Decks with Strategy Semantic Layer and Claude">
-                <span class="yt-play-circle" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></span>
-              </button>
-            </div>
-            <div class="video-body">
-              <h3>Automated QBR Decks with Claude for PowerPoint</h3>
-              <p>Pulls live semantic layer metrics into structured quarterly business review presentations.</p>
-            </div>
-          </article>
+            <article class="project-card compact">
+              <div class="card-meta">MCP &amp; Reporting</div>
+              <h3>Programmatic Video Generation</h3>
+              <p>
+                Queries the semantic layer via MCP from Claude Code, generates Remotion TypeScript scenes with live numbers, and renders MP4 reporting videos from the terminal.
+              </p>
+              <div class="tag-list">
+                <span class="tag">Claude Code</span>
+                <span class="tag">MCP</span>
+                <span class="tag">Remotion</span>
+              </div>
+              <div class="card-links">
+                <a href="https://github.com/tzockoll-creator/Build-a-video-from-your-semantic-layer" target="_blank" rel="noopener noreferrer" class="card-link">
+                  <svg class="icon-sm" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/></svg>
+                  GitHub
+                </a>
+                <button type="button" class="card-link demo-trigger" data-modal-video="ZVsdOQIb2kE" data-modal-title="Programmatic Video Generation: Semantic Layer to MP4">
+                  <svg class="icon-sm" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
+                  Watch Demo
+                </button>
+              </div>
+            </article>
 
-          <article class="video-card">
-            <div class="yt-facade" data-video-id="1vYMyvSi_p0" data-title="Strategy Command Center: Multi-Agent Orchestration">
-              <img src="https://i.ytimg.com/vi/1vYMyvSi_p0/hqdefault.jpg" alt="Thumbnail: Strategy Command Center Multi-Agent Orchestration" loading="lazy">
-              <button type="button" class="yt-play-btn" aria-label="Play video: Strategy Command Center Multi-Agent Orchestration">
-                <span class="yt-play-circle" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></span>
-              </button>
-            </div>
-            <div class="video-body">
-              <h3>Strategy Command Center: Multi-Agent Orchestration</h3>
-              <p>Routes natural language questions across BI dashboards, HubSpot, Asana, and Slack from one interface.</p>
-            </div>
-          </article>
+            <article class="project-card compact">
+              <div class="card-meta">MCP &amp; BI Agents</div>
+              <h3>Strategy Business Analyst Suite</h3>
+              <p>
+                Dashboard review and creation skills that inspect BI dashboards, flag anomalies, pull external context, open Asana tasks, and generate new dashboards from natural language.
+              </p>
+              <div class="tag-list">
+                <span class="tag">Claude Skill</span>
+                <span class="tag">MCP</span>
+                <span class="tag">Asana</span>
+              </div>
+              <div class="card-links">
+                <a href="https://github.com/tzockoll-creator/Strategy-Analyst-Skill" target="_blank" rel="noopener noreferrer" class="card-link">Analyst</a>
+                <a href="https://github.com/tzockoll-creator/Strategy-Dashboard-Creator-Power-User-" target="_blank" rel="noopener noreferrer" class="card-link">Dashboard Creator</a>
+                <button type="button" class="card-link demo-trigger" data-modal-video="MaI850c9LCA" data-modal-title="Strategy Business Analyst: Dashboard Review Agent">
+                  <svg class="icon-sm" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
+                  Watch Demo
+                </button>
+              </div>
+            </article>
 
-          <article class="video-card">
-            <div class="yt-facade" data-video-id="MaI850c9LCA" data-title="Strategy Business Analyst: Dashboard Analysis Agent">
-              <img src="https://i.ytimg.com/vi/MaI850c9LCA/hqdefault.jpg" alt="Thumbnail: Strategy Business Analyst Dashboard Analysis Agent" loading="lazy">
-              <button type="button" class="yt-play-btn" aria-label="Play video: Strategy Business Analyst Dashboard Analysis Agent">
-                <span class="yt-play-circle" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></span>
-              </button>
-            </div>
-            <div class="video-body">
-              <h3>Strategy Business Analyst: Dashboard Review Agent</h3>
-              <p>Inspects BI dashboards for anomalies, adds external context, and opens Asana follow-up tasks.</p>
-            </div>
-          </article>
-
-          <article class="video-card">
-            <div class="yt-facade" data-video-id="E07f9QyA5Qk" data-title="Gemini Spreadsheet Automation">
-              <img src="https://i.ytimg.com/vi/E07f9QyA5Qk/hqdefault.jpg" alt="Thumbnail: Gemini Spreadsheet Automation" loading="lazy">
-              <button type="button" class="yt-play-btn" aria-label="Play video: Gemini Spreadsheet Automation">
-                <span class="yt-play-circle" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></span>
-              </button>
-            </div>
-            <div class="video-body">
-              <h3>Gemini Spreadsheet Automation</h3>
-              <p>Turns an empty Google Sheet into a structured financial summary and executive deliverable with Gemini.</p>
-            </div>
-          </article>
-
-          <article class="video-card">
-            <div class="yt-facade" data-video-id="k2c1WT-xlD4" data-title="Banking App on Strategy Semantic Layer">
-              <img src="https://i.ytimg.com/vi/k2c1WT-xlD4/hqdefault.jpg" alt="Thumbnail: Conversational Banking App on Strategy Semantic Layer" loading="lazy">
-              <button type="button" class="yt-play-btn" aria-label="Play video: Conversational Banking App on Strategy Semantic Layer">
-                <span class="yt-play-circle" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></span>
-              </button>
-            </div>
-            <div class="video-body">
-              <h3>Conversational Banking App on the Semantic Layer</h3>
-              <p>Custom application pairing the Claude API with Strategy's governed metrics layer.</p>
-            </div>
-          </article>
-
-          <article class="video-card">
-            <div class="yt-facade" data-video-id="rYXKPINqMTE" data-title="Excel Automation and DAX Expert Skill">
-              <img src="https://i.ytimg.com/vi/rYXKPINqMTE/hqdefault.jpg" alt="Thumbnail: Excel Automation and DAX Expert Skill" loading="lazy">
-              <button type="button" class="yt-play-btn" aria-label="Play video: Excel Automation and DAX Expert Skill">
-                <span class="yt-play-circle" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></span>
-              </button>
-            </div>
-            <div class="video-body">
+            <article class="project-card compact">
+              <div class="card-meta">Finance &amp; BI Skill</div>
               <h3>Excel Automation &amp; DAX Skill</h3>
-              <p>Claude Skill for writing DAX measures, time intelligence logic, and Power Pivot models.</p>
-            </div>
-          </article>
+              <p>
+                Claude Skill focused on DAX measures, time intelligence, and Power Pivot modeling for finance and analytics teams.
+              </p>
+              <div class="tag-list">
+                <span class="tag">Claude Skill</span>
+                <span class="tag">DAX</span>
+                <span class="tag">Power Pivot</span>
+              </div>
+              <div class="card-links">
+                <a href="https://github.com/tzockoll-creator/DAX-Expert-Claude-Skill" target="_blank" rel="noopener noreferrer" class="card-link">
+                  <svg class="icon-sm" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/></svg>
+                  GitHub
+                </a>
+                <button type="button" class="card-link demo-trigger" data-modal-video="rYXKPINqMTE" data-modal-title="Excel Automation and DAX Skill">
+                  <svg class="icon-sm" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
+                  Watch Demo
+                </button>
+              </div>
+            </article>
+
+            <article class="project-card compact">
+              <div class="card-meta">MCP Prototype</div>
+              <h3>Banking App on Semantic Layer</h3>
+              <p>
+                Conversational banking prototype pairing the Claude API with Strategy's MCP semantic layer to show governed metrics inside a custom interface.
+              </p>
+              <div class="tag-list">
+                <span class="tag">Claude API</span>
+                <span class="tag">MCP</span>
+                <span class="tag">Semantic Layer</span>
+              </div>
+              <div class="card-links">
+                <a href="https://github.com/tzockoll-creator/ClaudeBankingApp" target="_blank" rel="noopener noreferrer" class="card-link">
+                  <svg class="icon-sm" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/></svg>
+                  GitHub
+                </a>
+                <button type="button" class="card-link demo-trigger" data-modal-video="k2c1WT-xlD4" data-modal-title="Conversational Banking App on the Semantic Layer">
+                  <svg class="icon-sm" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
+                  Watch Demo
+                </button>
+              </div>
+            </article>
+          </div>
+        </div>
+
+        <!-- 4. STANDALONE SHORT DEMOS (ONLY NON-DUPLICATE VIDEOS) -->
+        <div class="work-group" data-group="demos">
+          <div class="subsection-head">
+            <p class="subsection-label">Standalone Short Demos</p>
+            <span class="subsection-note">Recorded workflow experiments not represented as code repos above</span>
+          </div>
+
+          <div class="demo-grid">
+            <article class="video-card">
+              <div class="yt-facade" data-video-id="VE07eJbD89w" data-title="Digital Employee: Strategy Mosaic and Perplexity Computer">
+                <img src="https://i.ytimg.com/vi/VE07eJbD89w/hqdefault.jpg" alt="Thumbnail: Digital Employee with Strategy Mosaic and Perplexity Computer" loading="lazy">
+                <button type="button" class="yt-play-btn" aria-label="Play video: Digital Employee with Strategy Mosaic and Perplexity Computer">
+                  <span class="yt-play-circle" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></span>
+                </button>
+              </div>
+              <div class="video-body">
+                <h3>Digital Employee: Strategy Mosaic &amp; Perplexity Computer</h3>
+                <p>Autonomous agent pairing Strategy's semantic layer with Perplexity Computer for external research, metric checks, and follow-up actions.</p>
+              </div>
+            </article>
+
+            <article class="video-card">
+              <div class="yt-facade" data-video-id="TMovlcrJyQY" data-title="Text-to-App: The Semantic Layer Advantage">
+                <img src="https://i.ytimg.com/vi/TMovlcrJyQY/hqdefault.jpg" alt="Thumbnail: Text-to-App on the Semantic Layer" loading="lazy">
+                <button type="button" class="yt-play-btn" aria-label="Play video: Text-to-App on the Semantic Layer">
+                  <span class="yt-play-circle" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></span>
+                </button>
+              </div>
+              <div class="video-body">
+                <h3>Text-to-App: The Semantic Layer Advantage</h3>
+                <p>Connects Claude Code directly to Strategy Mosaic so generated interfaces stay bound to governed metric definitions.</p>
+              </div>
+            </article>
+
+            <article class="video-card">
+              <div class="yt-facade" data-video-id="mIfkyCskxBw" data-title="Automated QBR Decks with Claude for PowerPoint">
+                <img src="https://i.ytimg.com/vi/mIfkyCskxBw/hqdefault.jpg" alt="Thumbnail: Automated QBR Decks with Claude for PowerPoint" loading="lazy">
+                <button type="button" class="yt-play-btn" aria-label="Play video: Automated QBR Decks with Claude for PowerPoint">
+                  <span class="yt-play-circle" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></span>
+                </button>
+              </div>
+              <div class="video-body">
+                <h3>Automated QBR Decks with Claude for PowerPoint</h3>
+                <p>Pulls live semantic layer metrics directly into structured quarterly business review presentations.</p>
+              </div>
+            </article>
+
+            <article class="video-card">
+              <div class="yt-facade" data-video-id="E07f9QyA5Qk" data-title="Gemini Spreadsheet Automation">
+                <img src="https://i.ytimg.com/vi/E07f9QyA5Qk/hqdefault.jpg" alt="Thumbnail: Gemini Spreadsheet Automation" loading="lazy">
+                <button type="button" class="yt-play-btn" aria-label="Play video: Gemini Spreadsheet Automation">
+                  <span class="yt-play-circle" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></span>
+                </button>
+              </div>
+              <div class="video-body">
+                <h3>Gemini Spreadsheet Automation</h3>
+                <p>Turns a raw Google Sheet into a structured financial summary and executive deliverable with Gemini.</p>
+              </div>
+            </article>
+          </div>
         </div>
       </div>
     </section>
 
     <!-- EXPERIENCE, SKILLS & COMMUNITY -->
-    <section id="experience" class="section" aria-labelledby="experience-heading">
+    <section id="experience" class="section section-subtle" aria-labelledby="experience-heading">
       <div class="container">
-        <p class="eyebrow">Background</p>
+        <p class="eyebrow">Track Record &amp; Leadership</p>
         <h2 id="experience-heading" class="section-heading">Experience, Credentials &amp; Community</h2>
         <p class="section-intro">
-          Ten years pairing technical architecture with enterprise GTM across Fortune 500 retail, healthcare, energy, and financial services accounts.
+          Commercial attainment, global SE enablement, and partner leadership across enterprise GTM.
         </p>
 
         <div class="career-ledger">
@@ -1596,10 +2057,9 @@
             <ul class="career-bullets">
               <li>Carried a $6M-$12.3M annual SE quota and hit it eight years running, with top years at 235%, 191%, and 183%. Named 2022 Global Solutions Architect of the Year and multi-year Presidents Club.</li>
               <li>Drove technical wins on multiple $1M+ retail deals; one mobile analytics rollout added $1M+ to the bottom line in its first quarter.</li>
-              <li>Created the playbooks, demo frameworks, and onboarding used by 50+ SEs globally, and delivered AI ecosystem training at sales kickoff.</li>
-              <li>Led Strategy's enrollment in Anthropic's Claude Partner Network from scratch, driving team certification (10 certified) to reach Certified status.</li>
-              <li>Built an internal AI account-research engine, piloted it locally, and scaled it to the North America sales org, driving $10M+ in pipeline and closed-won business while retiring $100K+ in annual SaaS spend.</li>
-              <li>Built the six-agent MCP keynote application turning one prompt into a live dashboard and automated Slack briefing, and published Claude Code plugins with eval harnesses to measure accuracy and cut false positives.</li>
+              <li>Authored the playbooks, demo frameworks, and onboarding used by 50+ SEs globally, and delivered AI ecosystem training at sales kickoff.</li>
+              <li>Led Strategy's enrollment in Anthropic's Claude Partner Network from scratch, driving team certification (10 certified so far) to reach Certified status.</li>
+              <li>Scaled the internal AI account-research engine from team pilot to North America sales, driving $10M+ in pipeline and closed-won business while retiring $100K+ in annual SaaS spend.</li>
             </ul>
           </div>
 
@@ -1681,6 +2141,10 @@
             <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
             tzockoll@gmail.com
           </a>
+          <a href="Thomas_Zockoll_Resume.pdf" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">
+            <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+            Resume (PDF)
+          </a>
           <a href="https://www.linkedin.com/in/thomas-zockoll-0ba70b126/" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">
             <svg class="icon-sm" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.5 2h-17A1.5 1.5 0 002 3.5v17A1.5 1.5 0 003.5 22h17a1.5 1.5 0 001.5-1.5v-17A1.5 1.5 0 0020.5 2zM8 19H5v-9h3zM6.5 8.25A1.75 1.75 0 118.3 6.5a1.78 1.78 0 01-1.8 1.75zM19 19h-3v-4.74c0-1.42-.6-1.93-1.38-1.93A1.74 1.74 0 0013 14.19a.66.66 0 000 .14V19h-3v-9h2.9v1.3a3.11 3.11 0 012.7-1.4c1.55 0 3.36.86 3.36 3.66z"/></svg>
             LinkedIn
@@ -1698,13 +2162,27 @@
     <div class="container footer-inner">
       <p>Thomas Zockoll &middot; Dallas, TX</p>
       <div class="footer-links">
-        <a href="#demo">Featured Demo</a>
-        <a href="#projects">Projects</a>
-        <a href="#videos">Videos</a>
+        <a href="#spotlight">Spotlight</a>
+        <a href="#projects">Selected Work</a>
         <a href="#experience">Experience</a>
+        <a href="Thomas_Zockoll_Resume.pdf" target="_blank" rel="noopener noreferrer">Resume (PDF)</a>
       </div>
     </div>
   </footer>
+
+  <!-- ON-PAGE VIDEO MODAL FOR CONSOLIDATED DEMO PLAYBACK -->
+  <div class="video-modal" id="videoModal" role="dialog" aria-modal="true" aria-labelledby="videoModalTitle" aria-hidden="true">
+    <div class="video-modal-dialog">
+      <div class="video-modal-head">
+        <h3 class="video-modal-title" id="videoModalTitle">Demo Walkthrough</h3>
+        <div class="video-modal-actions">
+          <a href="#" id="videoModalExternal" target="_blank" rel="noopener noreferrer" class="card-link">Open on YouTube</a>
+          <button type="button" class="modal-close-btn" id="videoModalClose" aria-label="Close video dialog">&times;</button>
+        </div>
+      </div>
+      <div class="video-modal-frame" id="videoModalFrame"></div>
+    </div>
+  </div>
 
   <script>
     (function () {
@@ -1724,43 +2202,17 @@
             navToggle.setAttribute('aria-expanded', 'false');
           });
         });
-
-        document.addEventListener('keydown', function (event) {
-          if (event.key === 'Escape' && mobileMenu.classList.contains('is-open')) {
-            mobileMenu.classList.remove('is-open');
-            navToggle.setAttribute('aria-expanded', 'false');
-            navToggle.focus();
-          }
-        });
       }
 
-      /* Project category filtering */
+      /* Unified Selected Work group filtering */
       var filterButtons = document.querySelectorAll('.filter-btn');
-      var flagshipGrid = document.getElementById('flagship-grid');
-      var compactGrid = document.getElementById('compact-grid');
-      var flagshipLabel = document.getElementById('flagship-label');
-      var additionalLabel = document.getElementById('additional-label');
+      var workGroups = document.querySelectorAll('.work-group');
 
-      function applyFilter(category) {
-        var flagshipVisible = 0;
-        var compactVisible = 0;
-
-        flagshipGrid.querySelectorAll('.project-card').forEach(function (card) {
-          var match = category === 'all' || card.dataset.category === category;
-          card.classList.toggle('is-hidden', !match);
-          if (match) flagshipVisible += 1;
+      function applyFilter(filterKey) {
+        workGroups.forEach(function (group) {
+          var match = filterKey === 'all' || group.dataset.group === filterKey;
+          group.classList.toggle('is-hidden', !match);
         });
-
-        compactGrid.querySelectorAll('.project-card').forEach(function (card) {
-          var match = category === 'all' || card.dataset.category === category;
-          card.classList.toggle('is-hidden', !match);
-          if (match) compactVisible += 1;
-        });
-
-        flagshipLabel.style.display = flagshipVisible > 0 ? '' : 'none';
-        flagshipGrid.style.display = flagshipVisible > 0 ? '' : 'none';
-        additionalLabel.style.display = compactVisible > 0 ? '' : 'none';
-        compactGrid.style.display = compactVisible > 0 ? '' : 'none';
       }
 
       filterButtons.forEach(function (btn) {
@@ -1791,6 +2243,70 @@
           facade.innerHTML = '';
           facade.appendChild(iframe);
         });
+      });
+
+      /* On-page video modal for consolidated build demos */
+      var modal = document.getElementById('videoModal');
+      var modalTitle = document.getElementById('videoModalTitle');
+      var modalFrame = document.getElementById('videoModalFrame');
+      var modalExternal = document.getElementById('videoModalExternal');
+      var modalClose = document.getElementById('videoModalClose');
+      var lastTrigger = null;
+
+      function openVideoModal(videoId, title, triggerEl) {
+        lastTrigger = triggerEl || null;
+        modalTitle.textContent = title || 'Demo Walkthrough';
+        modalExternal.href = 'https://www.youtube.com/watch?v=' + encodeURIComponent(videoId);
+        modalFrame.innerHTML = '';
+        var iframe = document.createElement('iframe');
+        iframe.src = 'https://www.youtube-nocookie.com/embed/' + encodeURIComponent(videoId) + '?autoplay=1&rel=0';
+        iframe.title = title || 'Demo video';
+        iframe.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture';
+        iframe.allowFullscreen = true;
+        modalFrame.appendChild(iframe);
+        modal.classList.add('is-open');
+        modal.setAttribute('aria-hidden', 'false');
+        document.body.classList.add('modal-open');
+        modalClose.focus();
+      }
+
+      function closeVideoModal() {
+        if (!modal.classList.contains('is-open')) return;
+        modal.classList.remove('is-open');
+        modal.setAttribute('aria-hidden', 'true');
+        document.body.classList.remove('modal-open');
+        modalFrame.innerHTML = '';
+        if (lastTrigger) {
+          lastTrigger.focus();
+          lastTrigger = null;
+        }
+      }
+
+      document.querySelectorAll('[data-modal-video]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          openVideoModal(btn.dataset.modalVideo, btn.dataset.modalTitle, btn);
+        });
+      });
+
+      if (modalClose && modal) {
+        modalClose.addEventListener('click', closeVideoModal);
+        modal.addEventListener('click', function (event) {
+          if (event.target === modal) {
+            closeVideoModal();
+          }
+        });
+      }
+
+      document.addEventListener('keydown', function (event) {
+        if (event.key === 'Escape') {
+          if (modal && modal.classList.contains('is-open')) {
+            closeVideoModal();
+          } else if (mobileMenu && mobileMenu.classList.contains('is-open')) {
+            mobileMenu.classList.remove('is-open');
+            navToggle.setAttribute('aria-expanded', 'false');
+            navToggle.focus();
+          }
+        }
       });
     })();
   </script>
