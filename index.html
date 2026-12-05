@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Thomas Zockoll | Enterprise AI Architecture, Evals &amp; Technical GTM</title>
-  <meta name="description" content="Portfolio of Thomas Zockoll, Senior Solutions Engineer specializing in enterprise AI architecture, MCP multi-agent systems, evaluation harnesses, and technical GTM.">
+  <meta name="description" content="Portfolio of Thomas Zockoll, Senior Solutions Engineer specializing in enterprise AI architecture, MCP and A2A multi-agent systems, evaluation harnesses, and technical GTM.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=IBM+Plex+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&display=swap" rel="stylesheet">
@@ -1254,12 +1254,30 @@
       background: #161614;
     }
 
+    .video-modal-frame.is-image {
+      aspect-ratio: auto;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      max-height: 78vh;
+      padding: 12px;
+    }
+
     .video-modal-frame iframe {
       position: absolute;
       inset: 0;
       width: 100%;
       height: 100%;
       border: 0;
+    }
+
+    .video-modal-frame img {
+      display: block;
+      width: 100%;
+      height: auto;
+      max-height: 74vh;
+      object-fit: contain;
+      border-radius: var(--radius-sm);
     }
 
     /* GRID MIN-WIDTH SAFEGUARDS */
@@ -1609,7 +1627,7 @@
             <button type="button" class="filter-btn is-active" data-filter="all" aria-pressed="true">All</button>
             <button type="button" class="filter-btn" data-filter="production" aria-pressed="false">Production Systems</button>
             <button type="button" class="filter-btn" data-filter="evals" aria-pressed="false">Eval Benchmarks</button>
-            <button type="button" class="filter-btn" data-filter="tools" aria-pressed="false">MCP &amp; GTM Tools</button>
+            <button type="button" class="filter-btn" data-filter="tools" aria-pressed="false">A2A, MCP &amp; GTM</button>
             <button type="button" class="filter-btn" data-filter="demos" aria-pressed="false">Short Demos</button>
           </div>
         </div>
@@ -1731,7 +1749,142 @@
           </article>
         </div>
 
-        <!-- 2. OPEN-SOURCE EVAL BENCHMARKS -->
+        <!-- 2. MULTI-AGENT REFERENCE ARCHITECTURE -->
+        <div class="work-group" data-group="tools evals">
+          <div class="subsection-head">
+            <p class="subsection-label">Open-Source Reference Architecture</p>
+            <span class="subsection-note">Cross-vendor A2A v1.0 + FastMCP with strict data isolation and Promptfoo evals</span>
+          </div>
+
+          <article class="project-card feature-card">
+            <div class="feature-card-main">
+              <div class="feature-card-head">
+                <div>
+                  <div class="card-meta">Dec 2026 &middot; Cross-Vendor A2A v1.0 + FastMCP</div>
+                  <h3>A2A + MCP Deal-Desk</h3>
+                </div>
+                <div class="card-links" style="border-top: 0; padding-top: 0; margin-top: 0;">
+                  <a href="https://github.com/tzockoll-creator/a2a-mcp-deal-desk" target="_blank" rel="noopener noreferrer" class="card-link">
+                    <svg class="icon-sm" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/></svg>
+                    GitHub
+                  </a>
+                  <button
+                    type="button"
+                    class="card-link demo-trigger"
+                    data-modal-gif="https://raw.githubusercontent.com/tzockoll-creator/a2a-mcp-deal-desk/main/demo.gif"
+                    data-modal-url="https://github.com/tzockoll-creator/a2a-mcp-deal-desk"
+                    data-modal-title="A2A + MCP Deal-Desk: Sales-to-Finance Walkthrough"
+                  >
+                    <svg class="icon-sm" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
+                    Watch Demo
+                  </button>
+                </div>
+              </div>
+
+              <p>
+                Cross-vendor Sales-to-Finance multi-agent architecture where a Claude Sales Ops agent dynamically discovers a Gemini Finance agent's A2A v1.0 <code>AgentCard</code> at <code>/.well-known/agent-card.json</code> and dispatches JSON-RPC margin reviews without ever touching Finance's SQLite database or seeing raw COGS.
+              </p>
+
+              <div class="result-callout">
+                <strong>Protocol Isolation &amp; Evals</strong>
+                Pairs vertical FastMCP (<code>stdio</code> to SQLite <code>?mode=ro</code> + <code>PRAGMA query_only=ON</code>) with horizontal A2A v1.0 across a 12-scenario Promptfoo suite (4 <code>AUTO_APPROVE</code>, 4 <code>VP_ESCALATION</code>, 4 <code>FLOOR_VIOLATION</code>) grading exact decisions, +/-0.15% margin math, floor-compliant counter-offers, and zero raw COGS leakage.
+              </div>
+
+              <div class="tag-list" style="margin-bottom: 0;">
+                <span class="tag">A2A v1.0</span>
+                <span class="tag">FastMCP</span>
+                <span class="tag">Claude + Gemini</span>
+                <span class="tag">SQLite (mode=ro)</span>
+                <span class="tag">Promptfoo</span>
+              </div>
+            </div>
+
+            <details class="arch-drawer" id="arch-a2a">
+              <summary>
+                <span class="arch-summary-left">
+                  <span class="arch-pill">How It's Built</span>
+                  <span>A2A vs. MCP Trust Boundary, Data Isolation &amp; 12-Scenario Evals</span>
+                </span>
+                <svg class="arch-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg>
+              </summary>
+
+              <div class="arch-body">
+                <div class="arch-diagram-wrap">
+                  <svg viewBox="0 0 880 194" role="img" aria-label="A2A + MCP Deal-Desk architecture diagram showing Sales Rep request to Claude Sales Agent, A2A v1.0 JSON-RPC discovery and task dispatch to Uvicorn Gemini Finance Server, FastMCP stdio tools, and read-only SQLite pricing and COGS database.">
+                    <defs>
+                      <marker id="arrow-a2a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                        <path d="M 0 1 L 10 5 L 0 9 z" fill="#b45309" />
+                      </marker>
+                    </defs>
+                    <rect x="10" y="38" width="116" height="78" rx="8" fill="#faf8f4" stroke="#d3cbbd" stroke-width="1.2" />
+                    <text x="68" y="66" text-anchor="middle" font-family="DM Sans, sans-serif" font-size="11.5" font-weight="600" fill="#161614">Sales Rep / CLI</text>
+                    <text x="68" y="85" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="9.5" fill="#7a766e">Discount Request</text>
+                    <text x="68" y="101" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="9.5" fill="#7a766e">or Promptfoo Eval</text>
+
+                    <line x1="126" y1="77" x2="152" y2="77" stroke="#b45309" stroke-width="1.5" marker-end="url(#arrow-a2a)" />
+
+                    <rect x="156" y="32" width="148" height="90" rx="8" fill="#faf8f4" stroke="#d3cbbd" stroke-width="1.2" />
+                    <text x="230" y="57" text-anchor="middle" font-family="DM Sans, sans-serif" font-size="11.5" font-weight="600" fill="#161614">Sales Agent (Claude)</text>
+                    <text x="230" y="76" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="9.5" fill="#7a766e">A2A v1.0 Client</text>
+                    <text x="230" y="93" text-anchor="middle" font-family="DM Sans, sans-serif" font-size="10.5" fill="#4f4d47">Discovers AgentCard</text>
+                    <text x="230" y="109" text-anchor="middle" font-family="DM Sans, sans-serif" font-size="10.5" fill="#4f4d47">Drafts Rep Reply</text>
+
+                    <line x1="304" y1="77" x2="364" y2="77" stroke="#b45309" stroke-width="1.5" marker-end="url(#arrow-a2a)" />
+                    <text x="334" y="66" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="9" font-weight="500" fill="#b45309">A2A v1.0</text>
+                    <text x="334" y="93" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="9" fill="#7a766e">JSON-RPC</text>
+
+                    <rect x="368" y="20" width="178" height="114" rx="8" fill="#fffaf3" stroke="#b45309" stroke-width="1.4" />
+                    <text x="457" y="42" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="9.5" font-weight="500" fill="#b45309">FINANCE A2A SERVER</text>
+                    <text x="457" y="64" text-anchor="middle" font-family="DM Sans, sans-serif" font-size="11.5" fill="#161614">Uvicorn :8001 + Gemini</text>
+                    <text x="457" y="83" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="9.5" fill="#7a766e">/.well-known/agent-card</text>
+                    <text x="457" y="102" text-anchor="middle" font-family="DM Sans, sans-serif" font-size="11" fill="#4f4d47">DealDeskDecision JSON</text>
+                    <text x="457" y="120" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="9.5" font-weight="500" fill="#b45309">Raw COGS Stripped</text>
+
+                    <line x1="546" y1="77" x2="596" y2="77" stroke="#b45309" stroke-width="1.5" marker-end="url(#arrow-a2a)" />
+                    <text x="571" y="66" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="9" font-weight="500" fill="#b45309">FastMCP</text>
+                    <text x="571" y="93" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="9" fill="#7a766e">stdio</text>
+
+                    <rect x="600" y="28" width="146" height="98" rx="8" fill="#faf8f4" stroke="#d3cbbd" stroke-width="1.2" />
+                    <text x="673" y="51" text-anchor="middle" font-family="DM Sans, sans-serif" font-size="11.5" font-weight="600" fill="#161614">finance_mcp.py</text>
+                    <text x="673" y="72" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="9.5" fill="#4f4d47">get_account_profile</text>
+                    <text x="673" y="90" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="9.5" fill="#4f4d47">get_sku_pricing</text>
+                    <text x="673" y="108" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="9.5" fill="#4f4d47">calculate_deal_margin</text>
+
+                    <line x1="746" y1="77" x2="768" y2="77" stroke="#b45309" stroke-width="1.5" marker-end="url(#arrow-a2a)" />
+
+                    <rect x="772" y="32" width="98" height="90" rx="8" fill="#faf8f4" stroke="#d3cbbd" stroke-width="1.2" />
+                    <text x="821" y="55" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="9.5" font-weight="500" fill="#b45309">SQLITE RO</text>
+                    <text x="821" y="75" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="9.5" fill="#161614">?mode=ro</text>
+                    <text x="821" y="93" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="9.5" fill="#4f4d47">query_only</text>
+                    <text x="821" y="110" text-anchor="middle" font-family="DM Sans, sans-serif" font-size="10.5" fill="#7a766e">skus + accts</text>
+
+                    <text x="440" y="168" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="10" fill="#7a766e">Horizontal A2A v1.0 across teams (zero raw COGS leak) + vertical FastMCP stdio over read-only SQLite</text>
+                  </svg>
+                </div>
+
+                <div class="arch-columns">
+                  <div class="arch-panel">
+                    <h4>Key Architectural Trade-Offs</h4>
+                    <ul>
+                      <li><strong>A2A Horizontally, MCP Vertically:</strong> Keeping FastMCP (<code>stdio</code>) private inside Finance isolates COGS and SKU tables behind a team boundary, while exposing only an A2A v1.0 <code>AgentCard</code> and typed <code>DealDeskDecision</code> artifact to Sales.</li>
+                      <li><strong>Deterministic Tool Math vs. LLM Arithmetic:</strong> Delegating margin calculations, tier discount caps (15% SMB/Mid-Market, 20% Enterprise/Strategic), $250k VP escalation thresholds, and counter-offers to <code>calculate_deal_margin</code> eliminates LLM arithmetic drift across Claude and Gemini.</li>
+                    </ul>
+                  </div>
+
+                  <div class="arch-panel">
+                    <h4>Security Boundaries &amp; Eval Hardening</h4>
+                    <ul>
+                      <li><strong>Defense-in-Depth Isolation:</strong> SQLite connections enforce <code>?mode=ro</code> and <code>PRAGMA query_only = ON</code>, raw COGS fields are stripped from the Pydantic schema, and <code>assert_deal_desk.py</code> scans both JSON payloads and rep replies for leaked COGS dollar figures.</li>
+                      <li><strong>Deterministic CI + 12-Scenario Evals:</strong> Setting <code>USE_MOCK_LLMS=true</code> exercises the live HTTP A2A discovery, JSON-RPC task flow, FastMCP subprocess, and SQLite math with zero API spend in <code>pytest</code>, alongside a 12-scenario Promptfoo benchmark.</li>
+                    </ul>
+                  </div>
+                </div>
+              </div>
+            </details>
+          </article>
+        </div>
+
+        <!-- 3. OPEN-SOURCE EVAL BENCHMARKS -->
         <div class="work-group" data-group="evals">
           <div class="subsection-head">
             <p class="subsection-label">Open-Source Eval Benchmarks</p>
@@ -1795,7 +1948,7 @@
           </div>
         </div>
 
-        <!-- 3. ADDITIONAL PUBLIC BUILDS (CONSOLIDATED REPO + INLINE MODAL DEMO) -->
+        <!-- 4. ADDITIONAL PUBLIC BUILDS (CONSOLIDATED REPO + INLINE MODAL DEMO) -->
         <div class="work-group" data-group="tools">
           <div class="subsection-head">
             <p class="subsection-label">MCP &amp; GTM Tools</p>
@@ -1957,7 +2110,7 @@
           </div>
         </div>
 
-        <!-- 4. STANDALONE SHORT DEMOS (ONLY NON-DUPLICATE VIDEOS) -->
+        <!-- 5. STANDALONE SHORT DEMOS (ONLY NON-DUPLICATE VIDEOS) -->
         <div class="work-group" data-group="demos">
           <div class="subsection-head">
             <p class="subsection-label">Standalone Short Demos</p>
@@ -2063,7 +2216,7 @@
             <h3>Technical Stack</h3>
             <div class="skill-group">
               <div class="skill-label">AI / LLM</div>
-              <p class="skill-items">Anthropic and OpenAI APIs, Claude Code, Codex, MCP servers, multi-agent orchestration, evals</p>
+              <p class="skill-items">Anthropic, Gemini, and OpenAI APIs, Claude Code, Codex, MCP &amp; A2A protocols, multi-agent orchestration, evals</p>
             </div>
             <div class="skill-group">
               <div class="skill-label">Development / Data</div>
@@ -2193,7 +2346,8 @@
 
       function applyFilter(filterKey) {
         workGroups.forEach(function (group) {
-          var match = filterKey === 'all' || group.dataset.group === filterKey;
+          var groups = (group.dataset.group || '').split(/\s+/);
+          var match = filterKey === 'all' || groups.indexOf(filterKey) !== -1;
           group.classList.toggle('is-hidden', !match);
         });
       }
@@ -2239,7 +2393,9 @@
       function openVideoModal(videoId, title, triggerEl) {
         lastTrigger = triggerEl || null;
         modalTitle.textContent = title || 'Demo Walkthrough';
+        modalExternal.textContent = 'Open on YouTube';
         modalExternal.href = 'https://www.youtube.com/watch?v=' + encodeURIComponent(videoId);
+        modalFrame.classList.remove('is-image');
         modalFrame.innerHTML = '';
         var iframe = document.createElement('iframe');
         iframe.src = 'https://www.youtube-nocookie.com/embed/' + encodeURIComponent(videoId) + '?autoplay=1&rel=0';
@@ -2253,11 +2409,29 @@
         modalClose.focus();
       }
 
+      function openImageModal(src, externalUrl, title, triggerEl) {
+        lastTrigger = triggerEl || null;
+        modalTitle.textContent = title || 'Demo Walkthrough';
+        modalExternal.textContent = 'Open on GitHub';
+        modalExternal.href = externalUrl || src;
+        modalFrame.classList.add('is-image');
+        modalFrame.innerHTML = '';
+        var img = document.createElement('img');
+        img.src = src;
+        img.alt = title || 'Demo walkthrough animation';
+        modalFrame.appendChild(img);
+        modal.classList.add('is-open');
+        modal.setAttribute('aria-hidden', 'false');
+        document.body.classList.add('modal-open');
+        modalClose.focus();
+      }
+
       function closeVideoModal() {
         if (!modal.classList.contains('is-open')) return;
         modal.classList.remove('is-open');
         modal.setAttribute('aria-hidden', 'true');
         document.body.classList.remove('modal-open');
+        modalFrame.classList.remove('is-image');
         modalFrame.innerHTML = '';
         if (lastTrigger) {
           lastTrigger.focus();
@@ -2268,6 +2442,12 @@
       document.querySelectorAll('[data-modal-video]').forEach(function (btn) {
         btn.addEventListener('click', function () {
           openVideoModal(btn.dataset.modalVideo, btn.dataset.modalTitle, btn);
+        });
+      });
+
+      document.querySelectorAll('[data-modal-gif]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          openImageModal(btn.dataset.modalGif, btn.dataset.modalUrl, btn.dataset.modalTitle, btn);
         });
       });
 
